@@ -14,7 +14,7 @@ export default function Home() {
     {
       role: "assistant",
       content:
-        "Hello! I’m IDEAL SOURCE. This is the first chat interface prototype. The API connection can be tested here; an AI model is not configured yet.",
+        "Hello! I’m IDEAL SOURCE. Ask me a question to try the assistant. Responses require the API server and local AI model to be running.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -86,7 +86,7 @@ export default function Home() {
         <div className="chat-heading">
           <div>
             <h2>Conversation</h2>
-            <p>API connectivity prototype</p>
+            <p>Local AI chat</p>
           </div>
           <span className="secure-label">Foundation stage</span>
         </div>
@@ -131,7 +131,7 @@ export default function Home() {
           </button>
         </form>
         <p className="note">
-          Prototype only: messages are sent to your configured API. No AI model is connected yet.
+          Early-access build: messages are sent to your configured API server. Availability depends on your backend and model setup.
         </p>
       </section>
 
