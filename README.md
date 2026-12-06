@@ -53,7 +53,7 @@ Open-source software and free tiers can reduce costs, but hosting, search, and m
 
 ## Status
 
-**Foundation prototype stage.** A minimal FastAPI backend and responsive Next.js chat interface are in the repository. The chat endpoint currently confirms API connectivity; no AI model, research retrieval, or agent features are connected yet. Contributions and constructive feedback are welcome.
+**Foundation prototype stage.** A responsive Next.js chat interface and FastAPI backend are in the repository. The MVP includes an Ollama local-model provider, starter phrase-based safety checks, tests, Docker scaffolding, and Windows installation docs. Research search/citations and specialized agents are not yet implemented. The code has not yet been run on the owner's machine. Contributions and constructive feedback are welcome.
 
 ## Local Setup\n\nFor beginner-friendly Windows instructions, see [docs/LOCAL_SETUP_WINDOWS.md](docs/LOCAL_SETUP_WINDOWS.md).\n\n## Contributing
 
@@ -62,3 +62,4 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. For se
 ## License
 
 Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
+\n\n## Complete Windows MVP Setup\n\nFollow [docs/COMPLETE_WINDOWS_INSTALL.md](docs/COMPLETE_WINDOWS_INSTALL.md) to install Python, Node.js, Ollama, download a local model, and launch both frontend and backend. See [docs/ROADMAP.md](docs/ROADMAP.md) for upcoming milestones.\n
