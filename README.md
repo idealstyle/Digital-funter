@@ -44,8 +44,8 @@ Open-source software and free tiers can reduce costs, but hosting, search, and m
 ## Roadmap
 
 - [ ] Define project scope, governance, and safety requirements
-- [ ] Establish repository documentation and contribution guidelines
-- [ ] Build a minimal assistant API and user interface
+- [x] Establish repository documentation and contribution guidelines
+- [x] Build a minimal API and chat interface prototype (AI model not yet connected)
 - [ ] Add research retrieval and source citations
 - [ ] Add modular domain agents
 - [ ] Add multilingual support
@@ -53,12 +53,12 @@ Open-source software and free tiers can reduce costs, but hosting, search, and m
 
 ## Status
 
-**Early planning and foundation stage.** Features are not yet implemented. Contributions and constructive feedback are welcome as the project develops.
+**Foundation prototype stage.** A minimal FastAPI backend and responsive Next.js chat interface are in the repository. The chat endpoint currently confirms API connectivity; no AI model, research retrieval, or agent features are connected yet. Contributions and constructive feedback are welcome.
 
-## Contributing
+## Local Setup\n\nFor beginner-friendly Windows instructions, see [docs/LOCAL_SETUP_WINDOWS.md](docs/LOCAL_SETUP_WINDOWS.md).\n\n## Contributing
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. For security concerns, see [SECURITY.md](SECURITY.md).
 
 ## License
 
-The project is intended to use the Apache License 2.0. The license file will be added as part of the repository foundation.
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
