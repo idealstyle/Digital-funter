@@ -124,3 +124,21 @@ button, a, textarea { touch-action: manipulation; }
 @media (display-mode: standalone) {
   .shell { padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* Mobile-first refinements and safe-area support for phones/PWA mode */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100dvh; }
+.shell { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+button, a, textarea { touch-action: manipulation; }
+.composer button { min-height: 44px; }
+@media (max-width: 380px) {
+  .brand { gap: 8px; }
+  .brand small { max-width: 145px; }
+  .status { padding: 6px 7px; }
+  .secure-label { font-size: 9px; padding: 6px 8px; }
+  .chat-heading { align-items: flex-start; }
+  .composer button { gap: 5px; padding: 10px; }
+}
+@media (display-mode: standalone) {
+  .shell { padding-bottom: env(safe-area-inset-bottom); }
+}
