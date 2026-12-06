@@ -1,5 +1,7 @@
 # IDEAL SOURCE
 
+**Website:** [https://www.idealstyle.pk/](https://www.idealstyle.pk/)
+
 **Intelligence for Everyone. Knowledge Without Borders.**
 
 IDEAL SOURCE is an open-source AI assistant and agent-orchestration project designed to help people learn, research, plan, and solve everyday problems responsibly across languages and fields.
@@ -45,7 +47,7 @@ Open-source software and free tiers can reduce costs, but hosting, search, and m
 
 - [ ] Define project scope, governance, and safety requirements
 - [x] Establish repository documentation and contribution guidelines
-- [x] Build a minimal API and chat interface prototype (AI model not yet connected)
+- [x] Build a minimal API and chat interface prototype with local Ollama model integration
 - [ ] Add research retrieval and source citations
 - [ ] Add modular domain agents
 - [ ] Add multilingual support
