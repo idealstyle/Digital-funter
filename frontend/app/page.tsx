@@ -118,7 +118,7 @@ export default function Home() {
         <p className="note">Messages are sent to the configured API. Please avoid sharing sensitive personal information.</p>
       </section>
       <footer className="footer">
-        <div className="footer-brand"><strong>IDEAL SOURCE</strong><span>Open development · Privacy · Safety · Accessibility</span></div>
+        <div className="footer-brand"><strong>IDEAL SOURCE</strong></div>
         <nav aria-label="Footer pages"><a href="/open-development">Open Development</a><a href="/privacy">Privacy</a><a href="/safety">Safety</a><a href="/accessibility">Accessibility</a></nav>
         <small>Copyright © {new Date().getFullYear()} Ideal Source | Designed By Digital Funter</small>
       </footer>
