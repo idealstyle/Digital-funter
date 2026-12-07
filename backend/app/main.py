@@ -16,7 +16,8 @@ app.add_middleware(
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", "https://ideal-source.vercel.app"],
     allow_credentials=False,
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type", "Authorization"],\n    expose_headers=["Retry-After"],
+    allow_headers=["Content-Type", "Authorization"],
+    expose_headers=["Retry-After"],
 )
 
 QUESTION_LIMIT = 4
