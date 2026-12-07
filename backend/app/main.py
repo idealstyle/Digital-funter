@@ -8,7 +8,7 @@ from app.llm import generate_reply
 from app.safety import basic_safety_check
 
 app = FastAPI(title=f"{APP_NAME} API", description="Open-source assistant API", version="0.2.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"], allow_credentials=False, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", "https://ideal-source.vercel.app"], allow_credentials=False, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=MAX_MESSAGE_LENGTH)
