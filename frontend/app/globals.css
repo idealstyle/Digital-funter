@@ -43,3 +43,11 @@ h1{max-width:700px;margin:16px auto;font-family:Georgia,"Times New Roman",serif;
 @media(display-mode:standalone){.shell{padding-bottom:env(safe-area-inset-bottom)}}
 
 .legal-page{max-width:760px;padding-top:32px;padding-bottom:60px;line-height:1.75;color:var(--ink)}.legal-page>a:first-child{display:inline-flex;margin-bottom:28px;color:var(--rose-dark);font-weight:700}.legal-page h1{margin:10px 0 24px;text-align:left}.legal-page h2{margin-top:28px;font-size:19px}.legal-page p,.legal-page li{color:var(--muted);font-size:15px}.legal-page ul{padding-left:22px}.legal-page a:not(:first-child){color:var(--rose-dark);text-decoration:underline;text-underline-offset:3px}
+
+/* Refined header actions and mobile brand behavior */
+.new-chat{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}
+.new-chat-plus{font-size:20px;line-height:1;color:var(--rose-dark)}
+.new-chat-label{display:inline}
+.brand-name small{display:none}
+.message p{white-space:pre-line}
+@media(max-width:560px){.brand-name{display:none}.new-chat{width:40px;height:40px;padding:0;border-radius:50%}.new-chat-label{display:none}.new-chat-plus{font-size:25px}}
