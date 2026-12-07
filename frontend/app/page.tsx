@@ -30,93 +30,58 @@ function remainingLabel(ms: number) {
 }
 
 export default function Home() {
-  const welcomeMessage: ChatMessage = { role: "assistant", content: "Welcome to IDEAL SOURCE ✨\\n\\nI’m glad you’re here. What would you like to explore today?" };
+  const welcomeMessage: ChatMessage = { role: "assistant", content: "Welcome to IDEAL SOURCE ✨\n\nI’m glad you’re here. What would you like to explore today?" };
   const [messages, setMessages] = useState<ChatMessage[]>([welcomeMessage]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [quota, setQuota] = useState<Quota>({ count: 0, blockedUntil: 0 });
   const [clock, setClock] = useState(Date.now());
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("ideal-source-theme");
     if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
     setQuota(readQuota());
     const tick = window.setInterval(() => setClock(Date.now()), 1000);
-    return () => window.clearInterval(tick);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("ideal-source-theme", theme);
-  }, [theme]);
-
-  const locked = quota.blockedUntil > clock;
-  const remaining = locked ? quota.blockedUntil - clock : 0;
-  const questionsLeft = locked ? 0 : Math.max(0, LIMIT - quota.count);
-
-  async function sendMessage(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const message = input.trim();
-    if (!message || loading || locked || questionsLeft <= 0) return;
-    setMessages((current) => [...current, { role: "user", content: message }]);
-    setInput("");
-    setLoading(true);
-    try {
-      const response = await fetch(`${API_URL}/chat`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (response.status === 429) {
-        const retryMs = Number(response.headers.get("Retry-After") || data.retry_after_seconds || 21600) * 1000;
-        const next = { count: LIMIT, blockedUntil: Date.now() + retryMs };
-        setQuota(next); localStorage.setItem(STORE_KEY, JSON.stringify(next));
-        setMessages((current) => [...current, { role: "assistant", content: "Your 4-question limit is reached. You can ask again after " + remainingLabel(retryMs) + "." }]);
-        return;
-      }
-      if (!response.ok) throw new Error(data.detail || `API returned HTTP ${response.status}`);
-      const nextCount = quota.count + 1;
-      const next = nextCount >= LIMIT ? { count: LIMIT, blockedUntil: Date.now() + WINDOW_MS } : { count: nextCount, blockedUntil: 0 };
-      setQuota(next); localStorage.setItem(STORE_KEY, JSON.stringify(next));
-      setMessages((current) => [...current, { role: "assistant", content: data.reply || "The API returned an empty reply." }]);
-    } catch (error) {
-      const detail = error instanceof Error ? error.message : "Unknown network error";
-      setMessages((current) => [...current, { role: "assistant", content: "API request failed: " + detail + ". Please check the backend connection and try again." }]);
-    } finally { setLoading(false); }
-  }
+    const isWelcome = messages.length === 1 && messages[0].role === "assistant" && messages[0].content === welcomeMessage.content;
 
   return (
     <main className="shell">
       <header className="topbar">
+        <button className="menu-toggle" type="button" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+          <span></span><span></span><span></span><span className="menu-label">Menu</span>
+        </button>
         <a className="brand" href="/" aria-label="IDEAL SOURCE home">
-          <img className="brand-mark" src="/icon.svg" alt="IS logo" width={46} height={46} />
+          <img className="brand-mark" src="/icon.svg" alt="IDEAL SOURCE logo" width={40} height={40} />
           <span className="brand-name"><strong>IDEAL SOURCE</strong></span>
         </a>
         <div className="top-actions">
-          <button className="new-chat" type="button" onClick={() => { if (!loading) { setMessages([welcomeMessage]); setInput(""); } }} aria-label="New chat"><span className="new-chat-plus">+</span><span className="new-chat-label">New Chat</span></button>
-          <button className="theme-toggle" type="button" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label="Toggle light or dark mode">{theme === "light" ? "☾ Dark" : "☀ Light"}</button>
+          <button className="new-chat" type="button" onClick={() => { if (!loading) { setMessages([welcomeMessage]); setInput(""); setMenuOpen(false); } }} aria-label="New chat"><span className="new-chat-plus">+</span><span className="new-chat-label">New Chat</span></button>
+          <button className="theme-toggle" type="button" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label="Toggle light or dark mode">{theme === "light" ? "☾" : "☀"}</button>
         </div>
       </header>
-      <section className="chat-card" aria-label="IDEAL SOURCE chat">
-        <div className="chat-heading"><div><h2>Conversation</h2><p>AI assistant · Early access</p></div><span className="secure-label">Foundation stage</span></div>
-        <div className="quota-panel" aria-live="polite"><span className="quota-dot" />{locked ? `Limit reached · Available in ${remainingLabel(remaining)}` : `${questionsLeft} of 4 questions remaining · Resets after 6 hours once limit is reached`}</div>
+      {menuOpen && <nav className="top-menu" aria-label="Main menu">
+        <a href="/open-development">Open Development</a><a href="/privacy">Privacy</a><a href="/safety">Safety</a><a href="/accessibility">Accessibility</a>
+      </nav>}
+      <section className={`chat-card ${isWelcome ? "welcome-state" : "conversation-state"}`} aria-label="IDEAL SOURCE chat">
+        {isWelcome && <div className="welcome-center">
+          <img className="welcome-logo" src="/icon.svg" alt="IDEAL SOURCE logo" width={92} height={92} />
+          <h1>Welcome to IDEAL SOURCE</h1>
+          <p>I’m glad you’re here. What would you like to explore today?</p>
+        </div>}
+        {!isWelcome && <div className="quota-panel" aria-live="polite"><span className="quota-dot" />{locked ? `Limit reached · Available in ${remainingLabel(remaining)}` : `${questionsLeft} of 4 questions remaining · Resets after 6 hours once limit is reached`}</div>}
         <div className="messages" aria-live="polite">
-          {messages.map((message, index) => <div className={`message ${message.role}`} key={index}><span className="message-label">{message.role === "assistant" ? "IDEAL SOURCE" : "YOU"}</span><p>{message.content}</p></div>)}
+          {!isWelcome && messages.map((message, index) => <div className={`message ${message.role}`} key={index}><span className="message-label">{message.role === "assistant" ? "IDEAL SOURCE" : "YOU"}</span><p>{message.content}</p></div>)}
           {loading && <div className="message assistant"><span className="message-label">IDEAL SOURCE</span><p className="typing">Thinking…</p></div>}
         </div>
         <form className="composer" onSubmit={sendMessage}>
           <label className="sr-only" htmlFor="message">Write your message</label>
-          <textarea id="message" value={input} onChange={(event) => setInput(event.target.value)} placeholder={locked ? `Limit reached. Wait ${remainingLabel(remaining)}` : "Ask IDEAL SOURCE a question…"} rows={2} maxLength={4000} disabled={loading || locked || questionsLeft <= 0} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} />
+          <textarea id="message" value={input} onChange={(event) => setInput(event.target.value)} placeholder={locked ? `Limit reached. Wait ${remainingLabel(remaining)}` : "Ask anything…"} rows={2} maxLength={4000} disabled={loading || locked || questionsLeft <= 0} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} />
           <button type="submit" disabled={!input.trim() || loading || locked || questionsLeft <= 0}>{loading ? "Sending…" : locked ? "Wait" : "Send"}<span aria-hidden="true">↗</span></button>
         </form>
         <p className="note">Messages are sent to the configured API. Please avoid sharing sensitive personal information.</p>
       </section>
-      <footer className="footer">
-        <div className="footer-brand"><strong>IDEAL SOURCE</strong></div>
-        <nav aria-label="Footer pages"><a href="/open-development">Open Development</a><a href="/privacy">Privacy</a><a href="/safety">Safety</a><a href="/accessibility">Accessibility</a></nav>
-        <small>Copyright © {new Date().getFullYear()} Ideal Source | Designed By Digital Funter</small>
-      </footer>
+      <footer className="footer"><small>Copyright © {new Date().getFullYear()} Ideal Source | Designed By Digital Funter</small></footer>
     </main>
-  );
-}
+  );}
