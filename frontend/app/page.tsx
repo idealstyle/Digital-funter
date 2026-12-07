@@ -30,9 +30,8 @@ function remainingLabel(ms: number) {
 }
 
 export default function Home() {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: "assistant", content: "Hello! I’m IDEAL SOURCE. Ask me a question to try the assistant." },
-  ]);
+  const welcomeMessage: ChatMessage = { role: "assistant", content: "Welcome to IDEAL SOURCE ✨\\n\\nI’m glad you’re here. What would you like to explore today?" };
+  const [messages, setMessages] = useState<ChatMessage[]>([welcomeMessage]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -92,18 +91,13 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="/" aria-label="IDEAL SOURCE home">
           <img className="brand-mark" src="/icon.svg" alt="IS logo" width={46} height={46} />
-          <span><strong>IDEAL SOURCE</strong><small>Intelligence for Everyone. Knowledge Without Borders.</small></span>
+          <span className="brand-name"><strong>IDEAL SOURCE</strong></span>
         </a>
         <div className="top-actions">
-          <span className="status"><i /> Prototype</span>
+          <button className="new-chat" type="button" onClick={() => { if (!loading) { setMessages([welcomeMessage]); setInput(""); } }} aria-label="New chat"><span className="new-chat-plus">+</span><span className="new-chat-label">New Chat</span></button>
           <button className="theme-toggle" type="button" onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label="Toggle light or dark mode">{theme === "light" ? "☾ Dark" : "☀ Light"}</button>
         </div>
       </header>
-      <section className="hero">
-        <p className="eyebrow">OPEN-SOURCE AI ASSISTANT</p>
-        <h1>Knowledge should be <em>accessible to everyone.</em></h1>
-        <p className="intro">A growing assistant for learning, research, planning, and everyday questions.</p>
-      </section>
       <section className="chat-card" aria-label="IDEAL SOURCE chat">
         <div className="chat-heading"><div><h2>Conversation</h2><p>AI assistant · Early access</p></div><span className="secure-label">Foundation stage</span></div>
         <div className="quota-panel" aria-live="polite"><span className="quota-dot" />{locked ? `Limit reached · Available in ${remainingLabel(remaining)}` : `${questionsLeft} of 4 questions remaining · Resets after 6 hours once limit is reached`}</div>
