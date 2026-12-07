@@ -103,8 +103,21 @@ async def chat(request: ChatRequest, http_request: Request) -> dict[str, str]:
         return {"reply": await generate_reply(request.message), "status": "ok",
             "provider": AI_PROVIDER, "model": selected_model()}
     except httpx.HTTPStatusError as exc:
+        provider_detail = ""
+        try:
+            body = exc.response.json()
+            error_info = body.get("error", {}) if isinstance(body, dict) else {}
+            if isinstance(error_info, dict):
+                provider_detail = str(error_info.get("message") or error_info.get("status") or "")
+        except (ValueError, TypeError):
+            provider_detail = ""
+        detail = f"AI provider returned HTTP {exc.response.status_code}"
+        if provider_detail:
+            detail += f": {provider_detail[:400]}"
+        else:
+            detail += ". Check API key, model name, and provider quota."
         raise HTTPException(status_code=502 if exc.response.status_code < 500 else 503,
-            detail=f"AI provider returned HTTP {exc.response.status_code}. Check API key, model name, and provider quota.") from exc
+            detail=detail) from exc
     except httpx.HTTPError as exc:
         raise HTTPException(status_code=503, detail="Could not connect to the configured AI provider.") from exc
     except RuntimeError as exc:
