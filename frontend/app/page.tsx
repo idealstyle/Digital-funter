@@ -81,8 +81,9 @@ export default function Home() {
       const next = nextCount >= LIMIT ? { count: LIMIT, blockedUntil: Date.now() + WINDOW_MS } : { count: nextCount, blockedUntil: 0 };
       setQuota(next); localStorage.setItem(STORE_KEY, JSON.stringify(next));
       setMessages((current) => [...current, { role: "assistant", content: data.reply || "The API returned an empty reply." }]);
-    } catch {
-      setMessages((current) => [...current, { role: "assistant", content: "I could not reach the API. Please check the backend connection and try again." }]);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : "Unknown network error";
+      setMessages((current) => [...current, { role: "assistant", content: "API request failed: " + detail + ". Please check the backend connection and try again." }]);
     } finally { setLoading(false); }
   }
 
