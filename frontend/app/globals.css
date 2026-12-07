@@ -51,3 +51,43 @@ h1{max-width:700px;margin:16px auto;font-family:Georgia,"Times New Roman",serif;
 .brand-name small{display:none}
 .message p{white-space:pre-line}
 @media(max-width:560px){.brand-name{display:none}.new-chat{width:40px;height:40px;padding:0;border-radius:50%}.new-chat-label{display:none}.new-chat-plus{font-size:25px}}
+
+
+/* Gemini-inspired clean full-screen chat layout */
+body{background:var(--page)}
+.shell{width:100%;max-width:none;min-height:100dvh;margin:0;padding:0 24px;display:flex;flex-direction:column}
+.topbar{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px 0;border-bottom:0;min-height:72px}
+.menu-toggle{justify-self:start;display:inline-flex;align-items:center;gap:4px;min-height:42px;padding:10px 12px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.menu-toggle>span:not(.menu-label){display:block;width:18px;height:2px;background:var(--muted);border-radius:2px}
+.menu-toggle>span:nth-child(2){width:14px}.menu-toggle>span:nth-child(3){width:10px}
+.menu-label{display:none;margin-left:8px;font-size:13px;font-weight:600}
+.brand{grid-column:2;justify-content:center;gap:10px}
+.brand-mark{width:38px;height:38px;border-radius:50%;border:0}
+.brand-name strong{font-size:14px;letter-spacing:1.3px}
+.top-actions{grid-column:3;justify-self:end}
+.theme-toggle{width:42px;height:42px;justify-content:center;border-radius:50%;padding:0;font-size:18px}
+.new-chat{min-width:42px;width:42px;height:42px;padding:0;border-radius:50%}
+.new-chat-plus{font-size:25px}
+.new-chat-label{display:none}
+.top-menu{position:absolute;z-index:20;top:66px;left:24px;display:flex;flex-direction:column;gap:4px;min-width:210px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:var(--shadow)}
+.top-menu a{padding:11px 13px;border-radius:10px;color:var(--ink);font-size:13px}
+.top-menu a:hover{background:var(--surface)}
+.chat-card{flex:1;display:flex;flex-direction:column;min-height:calc(100dvh - 130px);max-width:920px;width:100%;margin:0 auto;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.welcome-state{justify-content:center}
+.welcome-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 12px 28px;flex:1}
+.welcome-logo{width:clamp(72px,10vw,108px);height:clamp(72px,10vw,108px);object-fit:contain;margin-bottom:24px}
+.welcome-center h1{margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:clamp(25px,4vw,36px);font-weight:500;letter-spacing:-.7px;color:var(--ink)}
+.welcome-center p{max-width:520px;margin:0;color:var(--muted);font-size:clamp(14px,2vw,16px);line-height:1.65}
+.messages{flex:1;min-height:0;max-height:none;width:100%;padding:28px 4px;overflow-y:auto}
+.conversation-state .messages{min-height:260px}
+.composer{width:100%;max-width:860px;margin:0 auto 8px;padding:14px 16px;border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:0 2px 12px rgba(0,0,0,.025)}
+.composer textarea{min-height:54px;padding:10px 8px;font-size:15px}
+.composer button{border-radius:50%;width:44px;height:44px;min-height:44px;justify-content:center;padding:0;font-size:0}
+.composer button span{font-size:20px}
+.note{max-width:860px;width:100%;margin:8px auto 18px;text-align:center;font-size:10px}
+.quota-panel{max-width:860px;width:100%;margin:14px auto 0}
+.footer{padding:10px 0 18px}
+.footer nav,.footer-brand{display:none}
+.footer small{font-size:10px}
+@media(min-width:700px){.menu-label{display:inline}.menu-toggle{padding:10px 14px}.new-chat{width:auto;min-width:unset;padding:8px 14px;border-radius:999px}.new-chat-label{display:inline}.new-chat-plus{font-size:20px}.brand{grid-column:1;justify-self:start}.menu-toggle{grid-column:2;justify-self:center;grid-row:1}.top-actions{grid-column:3;grid-row:1}.topbar{grid-template-columns:1fr auto 1fr}.chat-card{min-height:calc(100dvh - 130px)}}
+@media(max-width:560px){.shell{width:100%;padding:0 12px}.topbar{min-height:64px;padding:10px 0;grid-template-columns:1fr auto 1fr}.brand{grid-column:2}.brand-name{display:none}.brand-mark{width:34px;height:34px}.menu-toggle{grid-column:1;grid-row:1;padding:8px}.top-actions{grid-column:3;grid-row:1;gap:6px}.theme-toggle{width:38px;height:38px}.new-chat{width:38px;height:38px}.chat-card{min-height:calc(100dvh - 105px)}.welcome-center{padding:18px 8px 28px}.welcome-logo{margin-bottom:20px}.composer{margin-bottom:6px;padding:10px 12px;border-radius:24px}.composer textarea{min-height:48px}.messages{padding:20px 0}.note{margin-bottom:12px}.top-menu{left:12px;top:58px}}
