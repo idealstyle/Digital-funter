@@ -65,7 +65,7 @@ export default function Home() {
     <main className="shell">
       <header className="topbar">
         <a className="brand" href="/" aria-label="IDEAL SOURCE home">
-          <span className="brand-mark">IS</span>
+          <img className="brand-mark" src="/icon.svg" alt="IS logo" width={46} height={46} />
           <span>
             <strong>IDEAL SOURCE</strong>
             <small>Intelligence for Everyone. Knowledge Without Borders.</small>
