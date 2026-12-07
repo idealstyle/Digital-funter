@@ -7,14 +7,14 @@ type ChatMessage = {
   content: string;
 };
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://ideal-source-api.vercel.app";
 
 export default function Home() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
       content:
-        "Hello! I’m IDEAL SOURCE. Ask me a question to try the assistant. Responses require the API server and local AI model to be running.",
+        "Hello! I’m IDEAL SOURCE. Ask me a question to try the assistant. Responses require the API server and a configured AI model to be available.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -114,7 +114,7 @@ export default function Home() {
             id="message"
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            placeholder="Ask something to test the API connection…"
+            placeholder="Ask IDEAL SOURCE a question…"
             rows={2}
             maxLength={4000}
             disabled={loading}
