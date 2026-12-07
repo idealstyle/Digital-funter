@@ -70,7 +70,7 @@ export default function Home() {
       });
       const data = await response.json().catch(() => ({}));
       if (response.status === 429) {
-        const retryMs = Number(data.retry_after_seconds || 21600) * 1000;
+        const retryMs = Number(response.headers.get("Retry-After") || data.retry_after_seconds || 21600) * 1000;
         const next = { count: LIMIT, blockedUntil: Date.now() + retryMs };
         setQuota(next); localStorage.setItem(STORE_KEY, JSON.stringify(next));
         setMessages((current) => [...current, { role: "assistant", content: "Your 4-question limit is reached. You can ask again after " + remainingLabel(retryMs) + "." }]);
