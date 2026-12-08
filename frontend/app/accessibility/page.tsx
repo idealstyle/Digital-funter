@@ -1,1 +1,9 @@
-export default function AccessibilityPage() { return <main className="shell legal-page"><a href="/">← IDEAL SOURCE</a><p className="eyebrow">INCLUSIVE DESIGN</p><h1>Accessibility</h1><p>We want IDEAL SOURCE to be usable by as many people as possible. The interface is designed responsively for phones and computers and supports light and dark appearance.</p><h2>Current efforts</h2><ul><li>Semantic headings, form labels, and accessible names for controls.</li><li>Responsive layout and touch-friendly controls.</li><li>Readable contrast and theme choices.</li></ul><p>This is an early-stage project; accessibility is continuously being improved. If you encounter a barrier, please report it through the GitHub repository.</p><p><a href="https://github.com/idealstyle/ideal-source">Report an accessibility issue ↗</a></p></main>; }
+export default function AccessibilityPage() {
+  return <main className="shell legal-page">
+    <a href="/">← Digital Funter</a><p className="eyebrow">INCLUSIVE DESIGN</p><h1>Accessibility</h1>
+    <p>Digital Funter aims to make its interface usable across phones, tablets, and computers, including people using assistive technologies.</p>
+    <h2>Current design practices</h2><ul><li>Semantic page structure and descriptive labels for interactive controls.</li><li>Responsive layouts and touch-friendly targets.</li><li>Keyboard submission and live announcements for chat updates.</li><li>Light and dark appearance options.</li></ul>
+    <p>This is an evolving project and accessibility is not yet formally certified. If you encounter a barrier, please open an issue in the repository and describe the issue without including sensitive information.</p>
+    <p><a href="https://github.com/idealstyle/Digital-funter/issues">Report an accessibility issue ↗</a></p>
+  </main>;
+}
