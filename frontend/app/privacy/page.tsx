@@ -1,4 +1,6 @@
-import Link from "next/link";\n\nexport default function PrivacyPage() {
+import Link from "next/link";
+
+export default function PrivacyPage() {
   return <main className="shell legal-page">
     <Link href="/">← Digital Funter</Link><p className="eyebrow">YOUR DATA</p><h1>Privacy</h1>
     <p>Digital Funter is an open-source AI assistant MVP. When you submit a message, the text is sent to the configured Digital Funter API and the selected AI provider to generate a reply. Do not submit passwords, payment details, government identifiers, confidential business data, or other sensitive personal information.</p>
