@@ -13,7 +13,6 @@ const COOLDOWN_MS = 6 * 60 * 60 * 1000;
 const QUOTA_KEY = "digital-funter-quota-v1";
 const THEME_KEY = "digital-funter-theme-v1";
 
-What would you like to explore today?";
 
 function getStoredQuota(): Quota {
   if (typeof window === "undefined") return { count: 0, blockedUntil: 0 };
