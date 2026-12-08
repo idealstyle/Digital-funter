@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" role="img" aria-label="Digital Funter logo">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf8ff"/><stop offset="1" stop-color="#fff1f7"/></linearGradient>
+    <linearGradient id="df" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".42" stop-color="#6d28d9"/><stop offset=".72" stop-color="#db2777"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7c873"/><stop offset=".48" stop-color="#fff0b0"/><stop offset="1" stop-color="#c88727"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="232" height="232" rx="66" fill="url(#canvas)"/>
+  <path d="M49 86c0-10 8-18 18-18h58c46 0 72 26 72 62s-27 61-72 61H67c-10 0-18-8-18-18V86zm41 17v68h34c24 0 37-13 37-42 0-18-11-26-37-26H90z" fill="url(#df)" transform="translate(-3 -6) scale(.88) translate(25 22)"/>
+  <path d="M126 70h57v27h-31v21h27v26h-27v33h-26V70z" fill="url(#df)"/>
+  <path d="M32 147c21-41 67-65 113-62 39 3 66 24 72 47 6 24-12 43-42 50-40 9-89-2-120-25-17-12-25-24-23-35" fill="none" stroke="url(#orbit)" stroke-width="9" stroke-linecap="round" transform="rotate(-13 120 120)"/>
+  <path d="M184 26l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#f4bd56"/>
+  <text x="280" y="130" font-family="Inter,Arial,sans-serif" font-size="78" font-weight="800" letter-spacing="-3" fill="#17121f">Digital <tspan fill="url(#df)">Funter</tspan></text>
+  <text x="285" y="178" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="4" fill="#8a8295">OPEN-SOURCE AI ASSISTANT</text>
+</svg>
