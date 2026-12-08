@@ -50,8 +50,8 @@ export default function Home() {
     const storedTheme = localStorage.getItem(THEME_KEY);
     const nextTheme = storedTheme === "dark" ? "dark" : "light";
     // Restore saved appearance and browser quota after hydration.
-    setTheme(nextTheme);
-    setQuota(getStoredQuota());
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restore saved browser appearance after hydration\n    setTheme(nextTheme);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restore browser-local usage quota after hydration\n    setQuota(getStoredQuota());
     document.documentElement.dataset.theme = nextTheme;
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
