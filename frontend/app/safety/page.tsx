@@ -1,4 +1,6 @@
-import Link from "next/link";\n\nexport default function SafetyPage() {
+import Link from "next/link";
+
+export default function SafetyPage() {
   return <main className="shell legal-page">
     <Link href="/">← Digital Funter</Link><p className="eyebrow">RESPONSIBLE AI</p><h1>Safety</h1>
     <p>Digital Funter is designed to support responsible learning, research, and digital exploration. This MVP uses basic phrase-based safeguards and credential-like text redaction. These controls are limited and are not a comprehensive safety system.</p>
