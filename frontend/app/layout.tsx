@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "IDEAL SOURCE — Intelligence for Everyone",
-  description: "An open-source multilingual AI assistant for learning, research, and everyday help.",
-  applicationName: "IDEAL SOURCE",
+  title: "Digital Funter — Open-Source AI Assistant",
+  description: "An open-source AI assistant for accessible learning, research, planning, and responsible everyday help.",
+  applicationName: "Digital Funter",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "IDEAL SOURCE",
+    title: "Digital Funter",
   },
   icons: {
     icon: "/icon.svg",
@@ -25,9 +25,7 @@ export const viewport: Viewport = {
   themeColor: "#985d66",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>{children}</body>
