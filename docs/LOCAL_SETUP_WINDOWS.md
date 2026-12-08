@@ -1,71 +1,78 @@
-# Local Development Setup (Windows)
+# Digital Funter — Local Development Setup (Windows)
 
-This guide is for the initial prototype. The chat UI and API connectivity endpoint exist, but no AI model is connected yet.
+This guide helps run the current MVP locally. The web interface connects to the FastAPI backend, which can use a configured remote AI provider or a local Ollama model.
 
 ## Requirements
+- Python 3.12+
+- Node.js 20+ and npm
+- Git (or download the repository ZIP)
+- Ollama if using local inference, or a valid API credential for a remote provider
 
-- Python 3.11 or newer
-- Node.js 20 or newer (includes npm)
-- Git (optional if you use GitHub's download ZIP)
-
-## 1. Run the Backend API
-
-Open PowerShell in the repository folder, then:
+## 1. Backend API
+Open PowerShell at the repository root:
 
 ```powershell
 cd backend
-py -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+$env:AI_PROVIDER="ollama"
+$env:OLLAMA_MODEL="qwen2.5:3b"
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-If PowerShell blocks virtual environment activation, use this command for the current terminal only:
+If using Ollama, install it and pull the model in another terminal:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+ollama pull qwen2.5:3b
 ```
 
-Check the API:
-- Health check: http://localhost:8000/health
-- Interactive API docs: http://localhost:8000/docs
+If PowerShell blocks virtual environment activation, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` for the current terminal and activate again.
 
-Expected health response: `{"status":"ok"}`
+Check [health](http://localhost:8000/health), [model health](http://localhost:8000/health/model), and [interactive API docs](http://localhost:8000/docs).
 
-## 2. Run the Frontend
-
-Open a **second** PowerShell window in the repository folder:
+## 2. Frontend
+Open a second PowerShell window at repository root:
 
 ```powershell
 cd frontend
 npm install
 ```
 
-Create a local environment file named `.env.local` inside the `frontend` folder with this content:
+Create `frontend/.env.local` with:
 
 ```dotenv
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 ```
 
-Then start the web app:
+Run the frontend:
 
 ```powershell
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+Visit [http://localhost:3000](http://localhost:3000).
 
-## 3. Test the Connection
+## 3. Run checks
+From repository root:
 
-Type a short message in the IDEAL SOURCE chat and press Send. The API should return a prototype response confirming it received the message.
+```powershell
+cd backend
+$env:PYTHONPATH="."
+pytest
+```
 
-This is a connection test only. An AI model and real answer generation have not been configured.
+In another terminal:
+
+```powershell
+cd frontend
+npm run lint
+npm run build
+```
 
 ## Troubleshooting
-
-- If the web app cannot contact the API, confirm the backend terminal is running and the URL in `frontend/.env.local` is correct.
-- If you change `NEXT_PUBLIC_API_BASE_URL`, restart the frontend development server.
-- If package installation fails, check your Node.js and Python versions.
-- Never add API keys, passwords, or private tokens to GitHub.
+- Confirm the API process is running and `NEXT_PUBLIC_API_BASE_URL` points to it.
+- Restart Next.js after changing `.env.local`.
+- Check the API provider's key, model name, and quota if model health reports a failure.
+- Never commit secrets or private tokens.
