@@ -28,7 +28,7 @@ Build an approachable, modular, privacy-conscious assistant that helps people ex
 
 | Component | Technology |
 | --- | --- |
-| Web application | Next.js 15, React 19, TypeScript |
+| Web application | Next.js 16, React 19.3, TypeScript |
 | API | Python, FastAPI, Pydantic |
 | AI providers | Gemini API, Groq API, Ollama |
 | Testing | pytest, Next.js build |
