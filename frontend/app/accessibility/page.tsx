@@ -1,4 +1,6 @@
-import Link from "next/link";\n\nexport default function AccessibilityPage() {
+import Link from "next/link";
+
+export default function AccessibilityPage() {
   return <main className="shell legal-page">
     <Link href="/">← Digital Funter</Link><p className="eyebrow">INCLUSIVE DESIGN</p><h1>Accessibility</h1>
     <p>Digital Funter aims to make its interface usable across phones, tablets, and computers, including people using assistive technologies.</p>
