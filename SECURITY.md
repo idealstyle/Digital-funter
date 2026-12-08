@@ -1,30 +1,21 @@
 # Security Policy
 
-## Project Status
+## Project status
+Digital Funter is an evolving MVP. Its safeguards and security processes are not yet equivalent to a production-grade service.
 
-IDEAL SOURCE is in its early foundation stage. Security processes and supported release versions may evolve.
+## Reporting a vulnerability
+Please do not publish exploitable vulnerabilities in public Issues, Pull Requests, or discussions.
 
-## Reporting a Vulnerability
+Use GitHub's private vulnerability reporting feature for this repository if it is enabled. Otherwise, contact the repository owner through the contact route on the GitHub profile. Please include a concise summary, impact, safe reproduction details, and a suggested mitigation when available.
 
-Please do not report exploitable vulnerabilities in public Issues, Pull Requests, or discussions.
-
-Use GitHub's private vulnerability reporting feature for this repository if it is enabled. If it is unavailable, contact the repository owner through the contact details on the GitHub profile and include:
-
-- A concise description of the issue
-- Potential impact
-- Reproduction steps or a proof of concept that does not expose real user data
-- Any suggested mitigation
-
-Do not include passwords, access tokens, personal data, or other secrets in a report.
+Do not include real credentials, access tokens, personal data, or confidential information in a report.
 
 ## Response
+Maintainers will make a reasonable effort to acknowledge, investigate, and coordinate remediation and disclosure. Response times are not guaranteed for this volunteer-led project.
 
-The maintainers will make a reasonable effort to acknowledge reports, investigate, and coordinate a fix and disclosure. As this is a volunteer/open-source project in its early stage, response times are not guaranteed.
-
-## Security Principles
-
-- Never commit secrets; use environment variables and local ignored files.
+## Security principles
+- Keep secrets out of source control; use environment variables and hosting secret managers.
 - Minimize personal data collection and retention.
-- Treat user inputs, retrieved pages, and external tools as untrusted.
-- Apply least-privilege access and validate permissions.
-- Add tests for security-sensitive behavior when feasible.
+- Treat user input, retrieved pages, and provider responses as untrusted.
+- Apply least privilege and validate inputs.
+- Add tests for security-sensitive behavior where practical.
