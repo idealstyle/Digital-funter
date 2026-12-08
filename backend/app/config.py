@@ -1,6 +1,6 @@
 import os
 
-APP_NAME = os.getenv("APP_NAME", "IDEAL SOURCE")
+APP_NAME = os.getenv("APP_NAME", "Digital Funter")
 AI_PROVIDER = os.getenv("AI_PROVIDER", "gemini").strip().lower()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_API_BASE_URL = os.getenv("GEMINI_API_BASE_URL", "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
