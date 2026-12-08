@@ -1,6 +1,8 @@
-"""IDEAL SOURCE API."""
+"""Digital Funter API — MVP service entry point."""
+import os
 import time
 from collections import defaultdict
+
 import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,18 +16,37 @@ from app.config import (
 from app.llm import generate_reply
 from app.safety import basic_safety_check
 
-app = FastAPI(title=f"{APP_NAME} API", description="Open-source assistant API", version="0.5.0")
+app = FastAPI(
+    title=f"{APP_NAME} API",
+    description="Open-source AI assistant API for responsible digital exploration.",
+    version="0.6.0",
+)
+
+_default_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://ideal-source.vercel.app",
+]
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", ",".join(_default_origins)).split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", "https://ideal-source.vercel.app"],
-    allow_credentials=False, allow_methods=["GET", "POST"],
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "Authorization", "x-goog-api-key"],
     expose_headers=["Retry-After"],
 )
 
 QUESTION_LIMIT = 4
 WINDOW_SECONDS = 6 * 60 * 60
-quota_state: dict[str, dict[str, float | int]] = defaultdict(lambda: {"count": 0, "blocked_until": 0})
+# Prototype-only in-memory quota. Use a shared durable store before production scaling.
+quota_state: dict[str, dict[str, float | int]] = defaultdict(
+    lambda: {"count": 0, "blocked_until": 0}
+)
 
 
 class ChatRequest(BaseModel):
@@ -33,19 +54,30 @@ class ChatRequest(BaseModel):
 
 
 def consume_question(client_key: str) -> None:
+    """Allow four messages; start the six-hour cooldown when the fourth is consumed."""
     now = time.time()
     state = quota_state[client_key]
     blocked_until = float(state["blocked_until"])
+
     if blocked_until > now:
-        raise HTTPException(status_code=429, detail="The 4-question limit has been reached.",
-            headers={"Retry-After": str(max(1, int(blocked_until - now)))})
+        raise HTTPException(
+            status_code=429,
+            detail="The four-question limit has been reached.",
+            headers={"Retry-After": str(max(1, int(blocked_until - now)))},
+        )
+
     if blocked_until and blocked_until <= now:
         state["count"], state["blocked_until"] = 0, 0
+
     count = int(state["count"])
     if count >= QUESTION_LIMIT:
         state["blocked_until"] = now + WINDOW_SECONDS
-        raise HTTPException(status_code=429, detail="Question limit reached.",
-            headers={"Retry-After": str(WINDOW_SECONDS)})
+        raise HTTPException(
+            status_code=429,
+            detail="Question limit reached.",
+            headers={"Retry-After": str(WINDOW_SECONDS)},
+        )
+
     count += 1
     state["count"] = count
     if count == QUESTION_LIMIT:
@@ -53,7 +85,11 @@ def consume_question(client_key: str) -> None:
 
 
 def selected_model() -> str:
-    return {"gemini": GEMINI_MODEL, "groq": GROQ_MODEL, "ollama": OLLAMA_MODEL}.get(AI_PROVIDER, "unknown")
+    return {
+        "gemini": GEMINI_MODEL,
+        "groq": GROQ_MODEL,
+        "ollama": OLLAMA_MODEL,
+    }.get(AI_PROVIDER, "unknown")
 
 
 @app.get("/", tags=["meta"])
@@ -63,7 +99,7 @@ def root() -> dict[str, str]:
 
 @app.get("/health", tags=["health"])
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "ok", "service": APP_NAME}
 
 
 @app.get("/health/model", tags=["health"])
@@ -73,21 +109,31 @@ async def model_health() -> dict[str, str]:
             if AI_PROVIDER == "gemini":
                 if not GEMINI_API_KEY:
                     raise HTTPException(status_code=503, detail="GEMINI_API_KEY is not configured.")
-                response = await client.get(f"{GEMINI_API_BASE_URL}/models/{GEMINI_MODEL}",
-                    headers={"x-goog-api-key": GEMINI_API_KEY})
+                response = await client.get(
+                    f"{GEMINI_API_BASE_URL}/models/{GEMINI_MODEL}",
+                    headers={"x-goog-api-key": GEMINI_API_KEY},
+                )
             elif AI_PROVIDER == "groq":
                 if not GROQ_API_KEY:
                     raise HTTPException(status_code=503, detail="GROQ_API_KEY is not configured.")
-                response = await client.get(f"{GROQ_API_BASE_URL}/models",
-                    headers={"Authorization": f"Bearer {GROQ_API_KEY}"})
+                response = await client.get(
+                    f"{GROQ_API_BASE_URL}/models",
+                    headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
+                )
             elif AI_PROVIDER == "ollama":
                 response = await client.get(f"{OLLAMA_BASE_URL}/api/tags")
             else:
                 raise HTTPException(status_code=503, detail="Unsupported AI_PROVIDER.")
+
             response.raise_for_status()
             return {"status": "reachable", "provider": AI_PROVIDER, "model": selected_model()}
+    except HTTPException:
+        raise
     except httpx.HTTPStatusError as exc:
-        raise HTTPException(status_code=503, detail=f"AI provider returned HTTP {exc.response.status_code}. Check the API key and model setting.") from exc
+        raise HTTPException(
+            status_code=503,
+            detail=f"AI provider returned HTTP {exc.response.status_code}. Check the API key and model setting.",
+        ) from exc
     except httpx.HTTPError as exc:
         raise HTTPException(status_code=503, detail=f"AI provider is unavailable: {AI_PROVIDER}.") from exc
 
@@ -96,12 +142,18 @@ async def model_health() -> dict[str, str]:
 async def chat(request: ChatRequest, http_request: Request) -> dict[str, str]:
     client_key = http_request.client.host if http_request.client else "unknown"
     consume_question(client_key)
+
     allowed, reason = basic_safety_check(request.message)
     if not allowed:
         return {"reply": reason, "status": "refused"}
+
     try:
-        return {"reply": await generate_reply(request.message), "status": "ok",
-            "provider": AI_PROVIDER, "model": selected_model()}
+        return {
+            "reply": await generate_reply(request.message),
+            "status": "ok",
+            "provider": AI_PROVIDER,
+            "model": selected_model(),
+        }
     except httpx.HTTPStatusError as exc:
         provider_detail = ""
         try:
@@ -111,13 +163,13 @@ async def chat(request: ChatRequest, http_request: Request) -> dict[str, str]:
                 provider_detail = str(error_info.get("message") or error_info.get("status") or "")
         except (ValueError, TypeError):
             provider_detail = ""
+
         detail = f"AI provider returned HTTP {exc.response.status_code}"
-        if provider_detail:
-            detail += f": {provider_detail[:400]}"
-        else:
-            detail += ". Check API key, model name, and provider quota."
-        raise HTTPException(status_code=502 if exc.response.status_code < 500 else 503,
-            detail=detail) from exc
+        detail += f": {provider_detail[:400]}" if provider_detail else ". Check API key, model name, and provider quota."
+        raise HTTPException(
+            status_code=502 if exc.response.status_code < 500 else 503,
+            detail=detail,
+        ) from exc
     except httpx.HTTPError as exc:
         raise HTTPException(status_code=503, detail="Could not connect to the configured AI provider.") from exc
     except RuntimeError as exc:
