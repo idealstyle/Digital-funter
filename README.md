@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="frontend/public/logo.svg" alt="Digital Funter" width="560" />
+</p>
+
+<p align="center"><strong>Explore. Learn. Grow.</strong> · Open-source AI assistant</p>
+
 # Digital Funter
 
 [![CI](https://github.com/idealstyle/Digital-funter/actions/workflows/ci.yml/badge.svg)](https://github.com/idealstyle/Digital-funter/actions/workflows/ci.yml)
