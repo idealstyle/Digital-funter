@@ -36,22 +36,23 @@ function formatRemaining(ms: number): string {
 }
 
 export default function Home() {
-  const welcomeMessage: ChatMessage = { role: "assistant", content: WELCOME_TEXT };
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [quota, setQuota] = useState<Quota>({ count: 0, blockedUntil: 0 });
-  const [now, setNow] = useState(0);
+  const [now, setNow] = useState(() => Date.now());
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const storedTheme = localStorage.getItem(THEME_KEY);
     const nextTheme = storedTheme === "dark" ? "dark" : "light";
+    // Restore saved appearance and browser quota after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setQuota(getStoredQuota());
-    setNow(Date.now());
+    document.documentElement.dataset.theme = nextTheme;
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
