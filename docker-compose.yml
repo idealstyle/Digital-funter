@@ -1,14 +1,22 @@
 services:
   backend:
     build: ./backend
-    ports: ["8000:8000"]
+    ports:
+      - "8000:8000"
     environment:
+      APP_NAME: Digital Funter
+      AI_PROVIDER: ollama
       OLLAMA_BASE_URL: http://host.docker.internal:11434
       OLLAMA_MODEL: qwen2.5:3b
-    extra_hosts: ["host.docker.internal:host-gateway"]
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
   frontend:
-    build: ./frontend
-    ports: ["3000:3000"]
-    environment:
-      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
-    depends_on: [backend]
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
