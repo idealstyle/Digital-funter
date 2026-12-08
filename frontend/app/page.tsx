@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";\nimport Image from "next/image";\nimport Link from "next/link";
 
 type ChatMessage = { role: "assistant" | "user"; content: string };
 type Quota = { count: number; blockedUntil: number };
@@ -122,8 +122,8 @@ export default function Home() {
         <button className="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
           <span /><span /><span /><span className="menu-label">Menu</span>
         </button>
-        <a className="brand" href="/" aria-label="Digital Funter home">
-          <img className="brand-mark" src="/icon.svg" alt="Digital Funter logo" width={40} height={40} />
+        <Link className="brand" href="/" aria-label="Digital Funter home">
+          <Image className="brand-mark" src="/icon.svg" alt="Digital Funter logo" width={40} height={40} priority />
           <span className="brand-name"><strong>DIGITAL FUNTER</strong></span>
         </a>
         <div className="top-actions">
@@ -142,7 +142,7 @@ export default function Home() {
 
       <section className={`chat-card ${isWelcome ? "welcome-state" : "conversation-state"}`} aria-label="Digital Funter AI chat">
         {isWelcome && <div className="welcome-center">
-          <img className="welcome-logo" src="/icon.svg" alt="" width={92} height={92} />
+          <Image className="welcome-logo" src="/icon.svg" alt="" width={92} height={92} priority />
           <h1>Welcome to Digital Funter</h1>
           <p>What would you like to explore today?</p>
         </div>}
