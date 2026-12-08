@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an improvement or capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Problem or user need
+      description: What would this feature help someone accomplish?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Considerations
+      options:
+        - label: I considered privacy, safety, and accessibility implications.
+          required: false
