@@ -4,7 +4,9 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Community%20Driven-b77a82)](CONTRIBUTING.md)
 
-**Digital Funter** is an open-source AI assistant project focused on accessible learning, research, planning, and responsible everyday assistance.\n\n**Project maintainer:** [@idealstyle](https://github.com/idealstyle) · **Repository:** [GitHub](https://github.com/idealstyle/Digital-funter) Its long-term direction spans modern digital technology—from Web 2.0 to Web 3.0—including AI, software engineering, cloud, DevOps, blockchain, and emerging technology.
+**Digital Funter** is an open-source AI assistant project focused on accessible learning, research, planning, and responsible everyday assistance.
+
+**Project maintainer:** [@idealstyle](https://github.com/idealstyle) · **Repository:** [GitHub](https://github.com/idealstyle/Digital-funter) Its long-term direction spans modern digital technology—from Web 2.0 to Web 3.0—including AI, software engineering, cloud, DevOps, blockchain, and emerging technology.
 
 > This repository is an evolving MVP foundation. Do not interpret it as a fully production-hardened AI service.
 
