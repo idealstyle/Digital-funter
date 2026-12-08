@@ -128,7 +128,7 @@ export default function Home() {
         <Link className="brand" href="/" aria-label="Digital Funter home">
           <Image className="brand-mark" src="/icon.svg" alt="Digital Funter logo" width={40} height={40} priority />
           <span className="brand-name"><strong>DIGITAL FUNTER</strong></span>
-        </a>
+        </Link>
         <div className="top-actions">
           <button className="new-chat" type="button" onClick={startNewChat} aria-label="Start a new chat"><span className="new-chat-plus">+</span><span className="new-chat-label">New Chat</span></button>
           <button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>{theme === "light" ? "☾" : "☀"}</button>
@@ -136,10 +136,10 @@ export default function Home() {
       </header>
 
       {menuOpen && <nav className="top-menu" aria-label="Main navigation">
-        <a href="/open-development" onClick={() => setMenuOpen(false)}>Open Development</a>
-        <a href="/privacy" onClick={() => setMenuOpen(false)}>Privacy</a>
-        <a href="/safety" onClick={() => setMenuOpen(false)}>Safety</a>
-        <a href="/accessibility" onClick={() => setMenuOpen(false)}>Accessibility</a>
+        <Link href="/open-development" onClick={() => setMenuOpen(false)}>Open Development</Link>
+        <Link href="/privacy" onClick={() => setMenuOpen(false)}>Privacy</Link>
+        <Link href="/safety" onClick={() => setMenuOpen(false)}>Safety</Link>
+        <Link href="/accessibility" onClick={() => setMenuOpen(false)}>Accessibility</Link>
         <a href="https://github.com/idealstyle/Digital-funter" target="_blank" rel="noreferrer">GitHub ↗</a>
       </nav>}
 
