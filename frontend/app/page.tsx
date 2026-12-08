@@ -1,6 +1,8 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";\nimport Image from "next/image";\nimport Link from "next/link";
+import { FormEvent, useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 type ChatMessage = { role: "assistant" | "user"; content: string };
 type Quota = { count: number; blockedUntil: number };
@@ -10,7 +12,8 @@ const QUESTION_LIMIT = 4;
 const COOLDOWN_MS = 6 * 60 * 60 * 1000;
 const QUOTA_KEY = "digital-funter-quota-v1";
 const THEME_KEY = "digital-funter-theme-v1";
-const WELCOME_TEXT = "Welcome to Digital Funter ✨\n\nWhat would you like to explore today?";
+
+What would you like to explore today?";
 
 function getStoredQuota(): Quota {
   if (typeof window === "undefined") return { count: 0, blockedUntil: 0 };
