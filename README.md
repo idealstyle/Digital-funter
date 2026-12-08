@@ -1,67 +1,147 @@
-# IDEAL SOURCE
+# Digital Funter
 
-**Website:** [https://www.idealstyle.pk/](https://www.idealstyle.pk/)
+[![CI](https://github.com/idealstyle/Digital-funter/actions/workflows/ci.yml/badge.svg)](https://github.com/idealstyle/Digital-funter/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Open Source](https://img.shields.io/badge/Open%20Source-Community%20Driven-rose)](CONTRIBUTING.md)
 
-**Intelligence for Everyone. Knowledge Without Borders.**
+**Digital Funter** is an open-source AI assistant project focused on accessible learning, research, planning, and responsible everyday assistance. Its long-term direction spans modern digital technology—from Web 2.0 to Web 3.0—including AI, software engineering, cloud, DevOps, blockchain, and emerging technology.
 
-IDEAL SOURCE is an open-source AI assistant and agent-orchestration project designed to help people learn, research, plan, and solve everyday problems responsibly across languages and fields.
+> This repository is an evolving MVP foundation. Do not interpret it as a fully production-hardened AI service.
 
-## Project Vision
+## Project vision
 
-Build an accessible, modular assistant that can support:
+Build an approachable, modular, privacy-conscious assistant that helps people explore knowledge, understand technology, and solve everyday problems responsibly.
 
-- Education and learning
-- Research with source-aware answers and citations
-- Everyday planning and practical guidance
-- Business and entrepreneurship
-- Agriculture, science, and technology
-- Translation and multilingual communication
-- General legal and health information (not a substitute for qualified professionals)
+## Current MVP
 
-## Core Principles
+- Responsive Next.js + TypeScript chat interface
+- Light and dark appearance
+- Mobile-friendly navigation and new-chat control
+- FastAPI backend with health and model-health endpoints
+- Configurable Gemini, Groq, and Ollama provider adapters
+- Starter input safety checks and credential-like string redaction
+- Four-question usage cap with a six-hour cooldown (prototype implementation)
+- Docker scaffolding and Windows-first local setup guides
+- Basic backend tests and GitHub Actions CI
 
-1. **Accessibility:** approachable for users with different levels of technical knowledge.
-2. **Evidence-aware answers:** distinguish reliable sources, uncertainty, and inference.
-3. **Privacy:** minimize collection and retention of personal information.
-4. **Safety and legality:** do not facilitate illegal activity, privacy invasion, or harmful conduct.
-5. **Modularity:** build capabilities as independently testable components.
-6. **Open development:** welcome transparent contributions and documentation.
+## Architecture
 
-## Planned Architecture
+| Component | Technology |
+| --- | --- |
+| Web application | Next.js 15, React 19, TypeScript |
+| API | Python, FastAPI, Pydantic |
+| AI providers | Gemini API, Groq API, Ollama |
+| Testing | pytest, Next.js build |
+| CI | GitHub Actions |
+| Containers | Docker Compose |
 
-The initial architecture is exploratory and may evolve:
+## Repository layout
 
-- **Frontend:** Next.js and TypeScript
-- **API backend:** Python and FastAPI
-- **Agent orchestration:** LangGraph
-- **Database and authentication:** Supabase
-- **Retrieval:** Qdrant or pgvector
-- **Local model option:** Ollama
-- **Search:** SearXNG
-- **Development environment:** Docker
-- **CI:** GitHub Actions
+```text
+.
+├── .github/workflows/ci.yml
+├── backend/
+│   ├── app/                 # API, provider adapters, safety helpers
+│   └── tests/               # API and safety tests
+├── frontend/
+│   └── app/                 # Next.js app and informational pages
+├── docs/                    # Installation and roadmap
+├── docker-compose.yml
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── LICENSE
+```
 
-Open-source software and free tiers can reduce costs, but hosting, search, and model inference may still incur expenses. Local-first development will be prioritized where practical.
+## Quick start (Windows)
+
+### Prerequisites
+- Python 3.12+
+- Node.js 20+
+- Git
+- Ollama (for local inference) or credentials for a supported remote provider
+
+### 1. Start the backend
+
+In PowerShell, from the repository root:
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+$env:AI_PROVIDER="ollama"
+$env:OLLAMA_MODEL="qwen2.5:3b"
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Install and start Ollama separately, then pull a model:
+
+```powershell
+ollama pull qwen2.5:3b
+```
+
+Backend checks: [http://localhost:8000/health](http://localhost:8000/health), [API docs](http://localhost:8000/docs).
+
+### 2. Start the frontend
+
+Open a second PowerShell window from the repository root:
+
+```powershell
+cd frontend
+npm install
+```
+
+Create `frontend/.env.local`:
+
+```dotenv
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+Then run:
+
+```powershell
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+For more detailed steps, see [Windows installation](docs/COMPLETE_WINDOWS_INSTALL.md) and [local development](docs/LOCAL_SETUP_WINDOWS.md).
+
+## Configuration
+
+The backend reads provider configuration from environment variables. See [backend/.env.example](backend/.env.example). Set secrets only in your local environment or hosting provider's secret manager—never in source code or committed files.
+
+| Variable | Purpose |
+| --- | --- |
+| `AI_PROVIDER` | `gemini`, `groq`, or `ollama` |
+| `GEMINI_API_KEY` | Gemini credential |
+| `GEMINI_MODEL` | Gemini model identifier |
+| `GROQ_API_KEY` | Groq credential |
+| `GROQ_MODEL` | Groq model identifier |
+| `OLLAMA_BASE_URL` | Local/hosted Ollama endpoint |
+| `OLLAMA_MODEL` | Ollama model identifier |
+| `REQUEST_TIMEOUT_SECONDS` | Provider request timeout |
+
+## Security, privacy, and limitations
+
+- The starter safety checks are phrase-based and incomplete; they are not a comprehensive safety classifier.
+- AI output can be wrong. Verify consequential medical, legal, financial, and safety information with qualified sources.
+- Avoid sending secrets, credentials, or sensitive personal data to the service.
+- The prototype quota is tracked in memory on the API and locally in the browser; serverless scaling/restarts can affect enforcement. A durable shared rate-limit store is a future hardening milestone.
+- Remote AI providers may process prompts under their own terms and policies.
+- Search retrieval with auditable citations, user accounts, durable chat history, and production-grade security are not yet implemented.
+
+Read [SECURITY.md](SECURITY.md), [Privacy](frontend/app/privacy/page.tsx), and [Safety](frontend/app/safety/page.tsx).
 
 ## Roadmap
 
-- [ ] Define project scope, governance, and safety requirements
-- [x] Establish repository documentation and contribution guidelines
-- [x] Build a minimal API and chat interface prototype with local Ollama model integration
-- [ ] Add research retrieval and source citations
-- [ ] Add modular domain agents
-- [ ] Add multilingual support
-- [ ] Add tests, deployment guides, and community documentation
+See [docs/ROADMAP.md](docs/ROADMAP.md). Priority milestones include durable rate limiting, robust safety evaluation, source-grounded research, privacy-aware account/persistence options, and improved multilingual accessibility.
 
-## Status
+## Contributing
 
-**Foundation prototype stage.** A responsive Next.js chat interface and FastAPI backend are in the repository. The MVP includes an Ollama local-model provider, starter phrase-based safety checks, tests, Docker scaffolding, and Windows installation docs. Research search/citations and specialized agents are not yet implemented. The code has not yet been run on the owner's machine. Contributions and constructive feedback are welcome.
-
-## Local Setup\n\nFor beginner-friendly Windows instructions, see [docs/LOCAL_SETUP_WINDOWS.md](docs/LOCAL_SETUP_WINDOWS.md).\n\n## Contributing
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. For security concerns, see [SECURITY.md](SECURITY.md).
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first. Bug reports should include reproducible steps and avoid sensitive data.
 
 ## License
 
-Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
-\n\n## Complete Windows MVP Setup\n\nFollow [docs/COMPLETE_WINDOWS_INSTALL.md](docs/COMPLETE_WINDOWS_INSTALL.md) to install Python, Node.js, Ollama, download a local model, and launch both frontend and backend. See [docs/ROADMAP.md](docs/ROADMAP.md) for upcoming milestones.\n
+Digital Funter is released under the [Apache License 2.0](LICENSE).
