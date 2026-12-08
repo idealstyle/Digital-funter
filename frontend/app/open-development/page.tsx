@@ -1,1 +1,8 @@
-export default function OpenDevelopmentPage() { return <main className="shell legal-page"><a href="/">← IDEAL SOURCE</a><p className="eyebrow">COMMUNITY</p><h1>Open Development</h1><p>IDEAL SOURCE is an open-source assistant project built in the open. Our repository welcomes thoughtful contributions, issue reports, documentation improvements, and ideas.</p><h2>How to participate</h2><ul><li>Explore the source code and project roadmap on GitHub.</li><li>Report bugs and suggest features through repository Issues.</li><li>Follow the project contribution guidelines and code of conduct.</li></ul><p><a href="https://github.com/idealstyle/ideal-source">Visit the IDEAL SOURCE repository ↗</a></p></main>; }
+export default function OpenDevelopmentPage() {
+  return <main className="shell legal-page">
+    <a href="/">← Digital Funter</a><p className="eyebrow">COMMUNITY</p><h1>Open Development</h1>
+    <p>Digital Funter is developed in the open. We welcome thoughtful contributions, reproducible bug reports, documentation improvements, accessibility feedback, and ideas that advance responsible digital knowledge.</p>
+    <h2>How to participate</h2><ul><li>Review the source code and roadmap on GitHub.</li><li>Report bugs or suggest improvements through repository Issues.</li><li>Read the contribution guide and code of conduct before participating.</li><li>Never include credentials, private data, or sensitive information in public reports.</li></ul>
+    <p><a href="https://github.com/idealstyle/Digital-funter">Explore the Digital Funter repository ↗</a></p>
+  </main>;
+}
