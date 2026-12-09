@@ -15,6 +15,7 @@ from app.config import (
 )
 from app.llm import generate_reply
 from app.safety import basic_safety_check
+from app.research import router as research_router
 
 app = FastAPI(
     title=f"{APP_NAME} API",
