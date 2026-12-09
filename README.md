@@ -28,7 +28,7 @@ Build an approachable, modular, privacy-conscious assistant that helps people ex
 - FastAPI backend with health and model-health endpoints
 - Configurable Gemini, Groq, and Ollama provider adapters
 - Starter input safety checks and credential-like string redaction
-- Four-question usage cap with a six-hour cooldown (prototype implementation)
+- Backend-enforced four-question usage cap with a six-hour cooldown (in-memory prototype)
 - Docker scaffolding and Windows-first local setup guides
 - Basic backend tests and GitHub Actions CI
 
@@ -136,7 +136,7 @@ The backend reads provider configuration from environment variables. See [backen
 - The starter safety checks are phrase-based and incomplete; they are not a comprehensive safety classifier.
 - AI output can be wrong. Verify consequential medical, legal, financial, and safety information with qualified sources.
 - Avoid sending secrets, credentials, or sensitive personal data to the service.
-- The prototype quota is tracked in memory on the API and locally in the browser; serverless scaling/restarts can affect enforcement. A durable shared rate-limit store is a future hardening milestone.
+- The backend quota is tracked in memory per client IP; serverless scaling/restarts can affect enforcement. A durable shared rate-limit store is a future hardening milestone.
 - Remote AI providers may process prompts under their own terms and policies.
 - Search retrieval with auditable citations, user accounts, durable chat history, and production-grade security are not yet implemented.
 
