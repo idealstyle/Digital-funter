@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/logo.svg" alt="Digital Funter" width="560" />
+  <img src="frontend/public/digital-funter-mark.svg" alt="Digital Funter" width="560" />
 </p>
 
 <p align="center"><strong>Explore. Learn. Grow.</strong> · Open-source AI assistant</p>
@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/idealstyle/Digital-funter/actions/workflows/ci.yml/badge.svg)](https://github.com/idealstyle/Digital-funter/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Open Source](https://img.shields.io/badge/Open%20Source-Community%20Driven-b77a82)](CONTRIBUTING.md)
+[![Open Source](https://img.shields.io/badge/Open%20Source-Community%20Driven-536a82)](CONTRIBUTING.md)
 
 **Digital Funter** is an open-source AI assistant project focused on accessible learning, research, planning, and responsible everyday assistance.
 
