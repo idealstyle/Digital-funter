@@ -20,7 +20,7 @@ from app.research import router as research_router
 app = FastAPI(
     title=f"{APP_NAME} API",
     description="Open-source AI assistant API for responsible digital exploration.",
-    version="0.6.0",
+    version="0.7.0",
 )
 
 _default_origins = [
@@ -145,6 +145,8 @@ async def chat(request: ChatRequest, http_request: Request) -> dict[str, str]:
     allowed, reason = basic_safety_check(request.message)
     if not allowed:
         return {"reply": reason, "status": "refused"}
+
+    consume_question(client_key)
 
     try:
         return {
