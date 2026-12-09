@@ -95,6 +95,7 @@ export default function Home() {
             <Link className={pathname === "/" ? "active" : ""} href="/" onClick={() => setMenuOpen(false)}>⌂ <span>Chat Assistant</span></Link>
             <Link className={pathname === "/features" ? "active" : ""} href="/features" onClick={() => setMenuOpen(false)}>✦ <span>All Features</span></Link>
             <Link className={pathname === "/research" ? "active" : ""} href="/research" onClick={() => setMenuOpen(false)}>⌕ <span>Deep Research</span></Link>
+            <Link className={pathname === "/api-integrations" ? "active" : ""} href="/api-integrations" onClick={() => setMenuOpen(false)}>⌘ <span>API Integrations</span></Link>
             <Link className={pathname === "/roadmap" ? "active" : ""} href="/roadmap" onClick={() => setMenuOpen(false)}>▤ <span>Roadmap</span></Link>
             <p className="sidebar-section-label">PLATFORM</p>
             <Link className={pathname === "/advertise" ? "active" : ""} href="/advertise" onClick={() => setMenuOpen(false)}>▣ <span>Advertise with us</span></Link>
