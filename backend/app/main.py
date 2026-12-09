@@ -15,7 +15,7 @@ from app.config import (
 )
 from app.llm import generate_reply
 from app.safety import basic_safety_check
-from app.research import router as research_router
+from app.research import router as research_router, search_arxiv
 
 app = FastAPI(
     title=f"{APP_NAME} API",
@@ -140,7 +140,7 @@ async def model_health() -> dict[str, str]:
 
 
 @app.post("/chat", tags=["chat"])
-async def chat(request: ChatRequest, http_request: Request) -> dict[str, str]:
+async def chat(request: ChatRequest, http_request: Request) -> dict:
     client_key = http_request.client.host if http_request.client else "unknown"
     allowed, reason = basic_safety_check(request.message)
     if not allowed:
@@ -148,9 +148,31 @@ async def chat(request: ChatRequest, http_request: Request) -> dict[str, str]:
 
     consume_question(client_key)
 
+    citations: list[dict[str, str]] = []
+    research_intent = any(term in request.message.casefold() for term in (
+        "research", "citation", "cite sources", "academic", "scholarly", "paper", "study", "literature review"
+    ))
+    prompt_for_model = request.message
+    if research_intent:
+        try:
+            research_data = await search_arxiv(q=request.message[:200], limit=5)
+            citations = [
+                {"title": paper["title"], "url": paper["url"], "source": "arXiv"}
+                for paper in research_data.get("results", []) if paper.get("url") and paper.get("title")
+            ]
+            if citations:
+                evidence = "\n\nRetrieved arXiv sources and abstracts (only cite these URLs as retrieved sources):\n"
+                evidence += "\n".join(
+                    "- " + paper["title"] + " | " + paper.get("published", "") + " | " + paper.get("url", "") + "\nAbstract: " + paper.get("summary", "")[:1800]
+                    for paper in research_data.get("results", [])
+                )
+                prompt_for_model = request.message + evidence + "\nDistinguish source-backed statements from general knowledge; note limitations."
+        except (HTTPException, httpx.HTTPError):
+            citations = []
     try:
         return {
-            "reply": await generate_reply(request.message),
+            "reply": await generate_reply(prompt_for_model),
+            "citations": citations,
             "status": "ok",
             "provider": AI_PROVIDER,
             "model": selected_model(),
