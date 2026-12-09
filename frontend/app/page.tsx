@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-type ChatMessage = { role: "assistant" | "user"; content: string };
+type Citation = { title: string; url: string; source: string };
+type ChatMessage = { role: "assistant" | "user"; content: string; citations?: Citation[] };
 
 const API_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://ideal-source-api.vercel.app").replace(/\/$/, "");
 const THEME_KEY = "digital-funter-theme-v1";
@@ -56,11 +57,11 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: prompt }),
       });
-      const payload = await response.json().catch(() => ({})) as { reply?: string; detail?: string; status?: string };
+      const payload = await response.json().catch(() => ({})) as { reply?: string; detail?: string; status?: string; citations?: Citation[] };
       if (!response.ok) {
         throw new Error(payload.detail || `Request failed (HTTP ${response.status}). Please try again later.`);
       }
-      setMessages((current) => [...current, { role: "assistant", content: payload.reply || "The service returned an empty response." }]);
+      setMessages((current) => [...current, { role: "assistant", content: payload.reply || "The service returned an empty response.", citations: payload.citations || [] }]);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unable to connect. Please check your connection and try again.";
       setMessages((current) => [...current, { role: "assistant", content: `Sorry — ${message}` }]);
@@ -123,7 +124,7 @@ export default function Home() {
         <div className="messages" aria-live="polite" aria-relevant="additions">
           {messages.map((message, index) => <div className={`message ${message.role}`} key={index}>
             <span className="message-label">{message.role === "assistant" ? "DIGITAL FUNTER" : "YOU"}</span>
-            <p>{message.content}</p>
+            <p>{message.content}</p>{message.citations && message.citations.length > 0 && <div className="message-citations"><strong>Sources consulted</strong><ul>{message.citations.map((citation, citationIndex) => <li key={`${citation.url}-${citationIndex}`}><a href={citation.url} target="_blank" rel="noreferrer">{citation.title}</a> <small>({citation.source})</small></li>)}</ul></div>}
           </div>)}
           {loading && <div className="message assistant"><span className="message-label">DIGITAL FUNTER</span><p className="typing">Thinking…</p></div>}
         </div>
