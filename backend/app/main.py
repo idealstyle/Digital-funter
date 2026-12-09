@@ -141,8 +141,6 @@ async def model_health() -> dict[str, str]:
 @app.post("/chat", tags=["chat"])
 async def chat(request: ChatRequest, http_request: Request) -> dict[str, str]:
     client_key = http_request.client.host if http_request.client else "unknown"
-    consume_question(client_key)
-
     allowed, reason = basic_safety_check(request.message)
     if not allowed:
         return {"reply": reason, "status": "refused"}
