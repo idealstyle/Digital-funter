@@ -125,3 +125,11 @@ body{background:var(--page)}
 .info-cta{display:inline-flex;margin-top:16px;padding:11px 14px;border-radius:12px;background:var(--rose-dark);color:#fff;font-size:12px;font-weight:700}
 .info-disclaimer{margin:18px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
 @media(max-width:620px){.info-page{width:min(100% - 24px,1000px);padding-top:20px}.info-back{margin-bottom:25px}.info-grid{grid-template-columns:1fr;gap:10px}.info-card{padding:17px}.info-section{padding:18px}}
+
+
+/* Retrieved source citations in assistant responses */
+.message-citations{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--muted)}
+.message-citations strong{display:block;margin-bottom:6px;color:var(--rose-dark);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.message-citations ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.message-citations a{color:var(--rose-dark);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.message-citations small{font-size:10px;color:var(--muted)}
