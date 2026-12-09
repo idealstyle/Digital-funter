@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 type ChatMessage = { role: "assistant" | "user"; content: string };
 
@@ -16,6 +17,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const storedTheme = localStorage.getItem(THEME_KEY);
@@ -83,13 +85,31 @@ export default function Home() {
         </div>
       </header>
 
-      {menuOpen && <nav className="top-menu" aria-label="Main navigation">
-        <Link href="/open-development" onClick={() => setMenuOpen(false)}>Open Development</Link>
-        <Link href="/privacy" onClick={() => setMenuOpen(false)}>Privacy</Link>
-        <Link href="/safety" onClick={() => setMenuOpen(false)}>Safety</Link>
-        <Link href="/accessibility" onClick={() => setMenuOpen(false)}>Accessibility</Link>
-        <a href="https://github.com/idealstyle/Digital-funter" target="_blank" rel="noreferrer">GitHub ↗</a>
-      </nav>}
+      {menuOpen && <div className="sidebar-backdrop" onClick={() => setMenuOpen(false)}>
+        <aside className="app-sidebar" aria-label="Digital Funter navigation" onClick={(event) => event.stopPropagation()}>
+          <div className="sidebar-top"><Link href="/" className="sidebar-brand" onClick={() => setMenuOpen(false)}><Image src="/icon.svg" alt="" width={32} height={32}/><strong>Digital Funter</strong></Link><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
+          <button className="sidebar-new-chat" type="button" onClick={() => { startNewChat(); setMenuOpen(false); }}>＋ <span>New Chat</span></button>
+          <nav className="sidebar-nav">
+            <p className="sidebar-section-label">AI ASSISTANT</p>
+            <Link className={pathname === "/" ? "active" : ""} href="/" onClick={() => setMenuOpen(false)}>⌂ <span>Chat Assistant</span></Link>
+            <Link className={pathname === "/features" ? "active" : ""} href="/features" onClick={() => setMenuOpen(false)}>✦ <span>All Features</span></Link>
+            <Link className={pathname === "/research" ? "active" : ""} href="/research" onClick={() => setMenuOpen(false)}>⌕ <span>Deep Research</span></Link>
+            <Link className={pathname === "/roadmap" ? "active" : ""} href="/roadmap" onClick={() => setMenuOpen(false)}>▤ <span>Roadmap</span></Link>
+            <p className="sidebar-section-label">PLATFORM</p>
+            <Link className={pathname === "/advertise" ? "active" : ""} href="/advertise" onClick={() => setMenuOpen(false)}>▣ <span>Advertise with us</span></Link>
+            <Link className={pathname === "/pricing" ? "active" : ""} href="/pricing" onClick={() => setMenuOpen(false)}>◈ <span>Plans & Pricing</span></Link>
+            <Link className={pathname === "/about" ? "active" : ""} href="/about" onClick={() => setMenuOpen(false)}>ⓘ <span>About Digital Funter</span></Link>
+            <Link className={pathname === "/help" ? "active" : ""} href="/help" onClick={() => setMenuOpen(false)}>？ <span>Help Center</span></Link>
+            <p className="sidebar-section-label">POLICIES & COMMUNITY</p>
+            <Link href="/open-development" onClick={() => setMenuOpen(false)}>⌘ <span>Open Development</span></Link>
+            <Link href="/privacy" onClick={() => setMenuOpen(false)}>♧ <span>Privacy</span></Link>
+            <Link href="/safety" onClick={() => setMenuOpen(false)}>◇ <span>Safety</span></Link>
+            <Link href="/accessibility" onClick={() => setMenuOpen(false)}>◎ <span>Accessibility</span></Link>
+            <a href="https://github.com/idealstyle/Digital-funter" target="_blank" rel="noreferrer">↗ <span>GitHub Repository</span></a>
+          </nav>
+          <div className="sidebar-bottom"><span>Pakistan-first AI platform</span><small>© {new Date().getFullYear()} Digital Funter</small></div>
+        </aside>
+      </div>}
 
       <section className={`chat-card ${isWelcome ? "welcome-state" : "conversation-state"}`} aria-label="Digital Funter AI chat">
         {isWelcome && <div className="welcome-center">
