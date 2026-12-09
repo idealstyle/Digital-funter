@@ -90,6 +90,7 @@ export default function Home() {
           <div className="sidebar-top"><Link href="/" className="sidebar-brand" onClick={() => setMenuOpen(false)}><Image src="/icon.svg" alt="" width={32} height={32}/><strong>Digital Funter</strong></Link><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
           <button className="sidebar-new-chat" type="button" onClick={() => { startNewChat(); setMenuOpen(false); }}>＋ <span>New Chat</span></button>
           <nav className="sidebar-nav">
+            <Link className={pathname === "/account" ? "active" : ""} href="/account" onClick={() => setMenuOpen(false)}>♙ <span>Sign in / Account</span></Link>
             <p className="sidebar-section-label">AI ASSISTANT</p>
             <Link className={pathname === "/" ? "active" : ""} href="/" onClick={() => setMenuOpen(false)}>⌂ <span>Chat Assistant</span></Link>
             <Link className={pathname === "/features" ? "active" : ""} href="/features" onClick={() => setMenuOpen(false)}>✦ <span>All Features</span></Link>
