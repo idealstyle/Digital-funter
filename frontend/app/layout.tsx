@@ -15,19 +15,19 @@ export const metadata: Metadata = {
     description: "Explore. Learn. Grow. An open-source multilingual AI assistant.",
     siteName: "Digital Funter",
     type: "website",
-    images: [{ url: "/logo.svg", width: 900, height: 240, alt: "Digital Funter logo" }],
+    images: [{ url: "/digital-funter-mark.svg", width: 900, height: 240, alt: "Digital Funter logo" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Digital Funter — Open-Source AI Assistant",
     description: "Explore. Learn. Grow. An open-source multilingual AI assistant.",
-    images: ["/logo.svg"],
+    images: ["/digital-funter-mark.svg"],
   },
   appleWebApp: { capable: true, statusBarStyle: "default", title: "Digital Funter" },
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
-    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/digital-funter-mark.svg", type: "image/svg+xml" }],
+    shortcut: "/digital-funter-mark.svg",
+    apple: [{ url: "/digital-funter-mark.svg", type: "image/svg+xml" }],
   },
 };
 
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#6d28d9",
+  themeColor: "#536a82",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
