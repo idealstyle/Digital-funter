@@ -6,7 +6,7 @@ or claim citations to documents that have not been retrieved.
 from typing import Any
 
 import httpx
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Path, Query
 
 router = APIRouter(prefix="/research", tags=["research"])
 TIMEOUT = 15.0
@@ -52,9 +52,9 @@ async def search_arxiv(q: str = Query(min_length=2, max_length=200), limit: int 
 
 @router.get("/world-bank/{country}/{indicator}")
 async def world_bank_indicator(
-    country: str = Query(default="pak", min_length=2, max_length=3),
-    indicator: str = Query(default="SP.POP.TOTL", min_length=3, max_length=32),
-    date_range: str = Query(default="2019:2025", pattern=r"^\\d{4}:\\d{4}$"),
+    country: str = Path(min_length=2, max_length=3),
+    indicator: str = Path(min_length=3, max_length=32),
+    date_range: str = Query(default="2019:2025", pattern=r"^\d{4}:\d{4}$"),
 ) -> dict[str, Any]:
     """Retrieve indicator observations from the World Bank API (no key required)."""
     try:
