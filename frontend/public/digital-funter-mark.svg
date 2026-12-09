@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="90" fill="#121e29"/><circle cx="256" cy="256" r="214" fill="#536a82"/><path d="M125 278 202 188 382 244 306 287 125 278Z" fill="#fff"/><path d="M91 300 205 227 370 314 290 390 91 300Z" fill="#fff"/><path d="M125 278 202 188 382 244 306 287 125 278Z" fill="#fff" opacity=".98"/><path d="M91 300 205 227 370 314 290 390 91 300Z" fill="#fff" opacity=".98"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><radialGradient id="disc" cx="35%" cy="28%" r="80%"><stop stop-color="#718ba9"/><stop offset=".58" stop-color="#536a82"/><stop offset="1" stop-color="#34495f"/></radialGradient><filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" rx="88" fill="#09121d"/>
+<circle cx="256" cy="256" r="218" fill="url(#disc)" stroke="#91a9c2" stroke-width="2.5"/>
+<g filter="url(#shadow)" fill="#fdfefe">
+<path d="M177 146 C166 124 183 104 210 101 C269 96 338 143 430 164 C392 181 374 204 388 232 C400 256 426 276 439 291 C366 249 292 201 218 174 C192 165 175 160 177 146Z"/>
+<path d="M71 278 C92 227 124 207 173 214 C251 226 331 279 445 295 C392 304 368 334 378 370 C385 395 406 419 421 438 C326 404 224 355 143 324 C103 309 79 298 71 278Z"/>
+<path d="M133 224 L202 197 C225 207 244 218 264 230 L196 258Z"/>
+<path d="M132 224 L197 246 L264 230 L416 292 L196 258Z" fill="#f7fbff"/>
+<path d="M131 224 L198 247 L264 230" fill="none" stroke="#536a82" stroke-width="3"/>
+<path d="M197 247 L204 235 L216 240 L212 252Z" fill="#09121d"/>
+<path d="M249 231 L259 237 L257 267 L246 262Z" fill="#09121d"/>
+</g>
+</svg>
