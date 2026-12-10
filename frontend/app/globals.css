@@ -1,14 +1,14 @@
 :root {
   color-scheme: light;
-  --ink:#17212b; --muted:#647386; --rose:#6d8299; --rose-dark:#536a82; --gold:#a9b9c9;
-  --paper:#fbfdff; --surface:#edf2f7; --line:#d7e0e9; --page:#f4f7fb;
-  --shadow:0 18px 50px rgba(23,39,55,.09);
+  --ink:#121e29; --muted:#41566b; --rose:#536a82; --rose-dark:#536a82; --gold:#718ba9;
+  --paper:#eaf0f6; --surface:#d9e3ed; --line:#c2d0df; --page:#9fb4ca;
+  --shadow:0 18px 50px rgba(18,30,41,.13);
 }
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --ink:#f1f5fa; --muted:#aebdce; --rose:#9fb4ca; --rose-dark:#9fb4ca; --gold:#c3d2e0;
-  --paper:#18232e; --surface:#202e3b; --line:#344656; --page:#101923;
-  --shadow:0 18px 50px rgba(0,0,0,.3);
+  --ink:#eef4fa; --muted:#b5c5d5; --rose:#9fb4ca; --rose-dark:#9fb4ca; --gold:#91a9c2;
+  --paper:#1b2a38; --surface:#172633; --line:#34495c; --page:#121e29;
+  --shadow:0 18px 50px rgba(0,0,0,.32);
 }
 *{box-sizing:border-box}
 html,body{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -133,3 +133,55 @@ body{background:var(--page)}
 .message-citations ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .message-citations a{color:var(--rose-dark);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .message-citations small{font-size:10px;color:var(--muted)}
+
+
+/* Requested brand palette and responsive navigation refinements */
+:root[data-theme="light"] { --page:#9FB4CA; --paper:#edf3f8; --surface:#dce6ef; --ink:#121E29; --muted:#40566c; --rose:#536A82; --rose-dark:#536A82; --gold:#718ba9; --line:#c4d2e0; }
+:root[data-theme="dark"] { --page:#121E29; --paper:#1b2a38; --surface:#172633; --ink:#eef4fa; --muted:#b5c5d5; --rose:#9FB4CA; --rose-dark:#9FB4CA; --gold:#91a9c2; --line:#34495c; }
+.shell{padding-left:24px;padding-right:24px}
+.conversation-brand{display:none}
+.conversation-state ~ .footer{}
+.conversation-topbar .conversation-brand{display:flex;grid-column:2;justify-self:center;align-items:center}
+.welcome-topbar .conversation-brand{display:none}
+.welcome-center h1{margin-top:0}
+.welcome-center{gap:0}
+.welcome-center .welcome-logo{margin-bottom:18px}
+.menu-toggle{position:relative;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 3px 10px rgba(0,0,0,.04);transition:all .2s}
+.menu-toggle>span:not(.menu-label){width:19px;height:2px;background:var(--ink);transition:transform .2s,width .2s}
+.menu-toggle>span:nth-child(2){width:14px}
+.menu-toggle>span:nth-child(3){width:18px}
+.menu-toggle[aria-expanded="true"]{background:var(--rose-dark);border-color:var(--rose-dark)}
+.menu-toggle[aria-expanded="true"]>span:not(.menu-label){background:#fff}
+.menu-toggle[aria-expanded="true"]>span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"]>span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"]>span:nth-child(3){transform:translateY(-7px) rotate(-45deg);width:19px}
+.menu-label{display:none!important}
+@media(min-width:900px){
+  .shell{padding-left:304px;padding-right:32px}
+  .sidebar-backdrop{inset:0 auto 0 0;width:272px;background:transparent;backdrop-filter:none;display:flex!important;z-index:20}
+  .app-sidebar{width:272px;height:100dvh;position:fixed;left:0;top:0;border-right:1px solid var(--line);box-shadow:4px 0 22px rgba(0,0,0,.05);padding:22px 14px}
+  .sidebar-close{display:none}
+  .sidebar-top{padding:8px 10px 20px}
+  .sidebar-heading{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted)}
+  .menu-toggle{display:none}
+  .topbar{grid-template-columns:1fr auto 1fr}
+  .conversation-topbar .conversation-brand{grid-column:1;justify-self:start}
+  .top-actions{grid-column:3;justify-self:end}
+  .welcome-topbar .conversation-brand{display:none}
+  .chat-card{max-width:900px}
+}
+@media(max-width:899px){
+  .sidebar-backdrop{display:flex}
+  .app-sidebar{width:min(320px,88vw)}
+  .sidebar-heading{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted)}
+  .conversation-topbar .conversation-brand{grid-column:2;justify-self:center}
+  .top-actions{grid-column:3}
+}
+@media(max-width:560px){
+  .shell{padding:0 12px}
+  .menu-toggle{width:42px;height:42px;border-radius:13px}
+  .welcome-center .welcome-logo{width:82px;height:82px}
+  .conversation-topbar .conversation-brand .brand-name{display:inline}
+  .conversation-topbar .conversation-brand .brand-name strong{font-size:11px;letter-spacing:1px}
+  .conversation-topbar .conversation-brand .brand-mark{width:30px;height:30px}
+}
