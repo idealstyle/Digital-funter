@@ -72,11 +72,11 @@ export default function Home() {
 
   return (
     <main className="shell">
-      <header className="topbar">
+      <header className={`topbar ${isWelcome ? "welcome-topbar" : "conversation-topbar"}`}>
         <button className="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
           <span /><span /><span /><span className="menu-label">Menu</span>
         </button>
-        <Link className="brand" href="/" aria-label="Digital Funter home">
+        <Link className="brand conversation-brand" href="/" aria-label="Digital Funter home">
           <Image className="brand-mark" src="/Firefly.png" alt="Digital Funter logo" width={40} height={40} priority />
           <span className="brand-name"><strong>DIGITAL FUNTER</strong></span>
         </Link>
@@ -88,7 +88,7 @@ export default function Home() {
 
       {menuOpen && <div className="sidebar-backdrop" onClick={() => setMenuOpen(false)}>
         <aside className="app-sidebar" aria-label="Digital Funter navigation" onClick={(event) => event.stopPropagation()}>
-          <div className="sidebar-top"><Link href="/" className="sidebar-brand" onClick={() => setMenuOpen(false)}><Image src="/Firefly.png" alt="" width={32} height={32}/><strong>Digital Funter</strong></Link><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
+          <div className="sidebar-top"><span className="sidebar-heading">WORKSPACE</span><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
           <button className="sidebar-new-chat" type="button" onClick={() => { startNewChat(); setMenuOpen(false); }}>＋ <span>New Chat</span></button>
           <nav className="sidebar-nav">
             <Link className={pathname === "/account" ? "active" : ""} href="/account" onClick={() => setMenuOpen(false)}>♙ <span>Sign in / Account</span></Link>
