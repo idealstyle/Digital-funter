@@ -111,7 +111,7 @@ export default function Home() {
         {isWelcome && <div className="welcome-center">
           <Image className="welcome-logo" src="/Firefly.png" alt="" width={92} height={92} priority />
           <h1>Welcome to Digital Funter</h1>
-          <p>What would you like to explore today?</p>\n          <div className="welcome-intro"><h2>Your AI companion for research, learning, and ideas</h2><p>Digital Funter helps you ask questions, explore topics, understand complex concepts, and discover useful information. Start a conversation in your own words—whether you need a quick explanation, creative inspiration, or research with sources.</p><div className="welcome-capabilities"><span>✦ Ask questions</span><span>⌕ Explore research</span><span>▤ Learn something new</span><span>✧ Brainstorm ideas</span></div></div>
+          <p>What would you like to explore today?</p>\n          <div className="welcome-intro"><h2>Meet Digital Funter — Your AI Assistant</h2><p>Digital Funter is an open-source AI assistant designed to help you explore knowledge, research topics, learn new skills, and turn ideas into action. Ask in natural language to get explanations, creative support, and research-backed responses with source links when available.</p><div className="welcome-capabilities"><span>✦ Everyday questions</span><span>⌕ Research with sources</span><span>▤ Learning & explanations</span><span>✧ Ideas & creativity</span></div><p className="welcome-howto"><strong>How to get started:</strong> Type your question in the box below and press Enter or tap Send. Be as specific as you like; you can ask follow-up questions to explore further.</p></div>
         </div>}
 
         <div className="messages" aria-live="polite" aria-relevant="additions">
