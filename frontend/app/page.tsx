@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 type Citation = { title: string; url: string; source: string };
 type ChatMessage = { role: "assistant" | "user"; content: string; citations?: Citation[] };
+type SavedChat = { id: string; title: string; messages: ChatMessage[] };
 
 const API_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://ideal-source-api.vercel.app").replace(/\/$/, "");
 const THEME_KEY = "digital-funter-theme-v1";
@@ -24,6 +25,8 @@ export default function Home() {
   const [signedIn, setSignedIn] = useState(false);
   const [profileName, setProfileName] = useState("");
   const [profileEmail, setProfileEmail] = useState("");
+  const [savedChats, setSavedChats] = useState<SavedChat[]>([]);
+  const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -40,7 +43,7 @@ export default function Home() {
     localStorage.setItem(THEME_KEY, theme);
   }, [theme]);
 
-  const isWelcome = messages.length === 0;
+  const isWelcome = messages.length === 0;\n\n  useEffect(() => { localStorage.setItem("digital-funter-chats-v1", JSON.stringify(savedChats)); }, [savedChats]);
 
   function startNewChat() {
     if (loading) return;
@@ -53,7 +56,7 @@ export default function Home() {
     event.preventDefault();
     const prompt = input.trim();
     if (!prompt || loading) return;
-    setMessages((current) => [...current, { role: "user", content: prompt }]);
+    const chatId = activeChatId || `${Date.now()}`;\n    const updatedMessages = [...messages, { role: "user" as const, content: prompt }];\n    setActiveChatId(chatId);\n    setSavedChats((items) => { const existing = items.find((chat) => chat.id === chatId); return existing ? items.map((chat) => chat.id === chatId ? { ...chat, messages: updatedMessages } : chat) : [{ id: chatId, title: prompt.slice(0, 60), messages: updatedMessages }, ...items]; });\n    setMessages(updatedMessages);
     setInput("");
     setLoading(true);
 
@@ -67,10 +70,10 @@ export default function Home() {
       if (!response.ok) {
         throw new Error(payload.detail || `Request failed (HTTP ${response.status}). Please try again later.`);
       }
-      setMessages((current) => [...current, { role: "assistant", content: payload.reply || "The service returned an empty response.", citations: payload.citations || [] }]);
+      const assistantMessage: ChatMessage = { role: "assistant", content: payload.reply || "The service returned an empty response.", citations: payload.citations || [] };\n      setMessages((current) => { const combined = [...current, assistantMessage]; setSavedChats((items) => items.map((chat) => chat.id === chatId ? { ...chat, messages: combined } : chat)); return combined; });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unable to connect. Please check your connection and try again.";
-      setMessages((current) => [...current, { role: "assistant", content: `Sorry — ${message}` }]);
+      const errorMessage: ChatMessage = { role: "assistant", content: `Sorry — ${message}` };\n      setMessages((current) => { const combined = [...current, errorMessage]; setSavedChats((items) => items.map((chat) => chat.id === chatId ? { ...chat, messages: combined } : chat)); return combined; });
     } finally {
       setLoading(false);
     }
@@ -94,29 +97,13 @@ export default function Home() {
 
       <div className={`sidebar-backdrop ${menuOpen ? "sidebar-open" : "sidebar-closed"}`} onClick={() => setMenuOpen(false)}>
         <aside className="app-sidebar" aria-label="Digital Funter navigation" onClick={(event) => event.stopPropagation()}>
-          <div className="sidebar-top account-sidebar-top"><div className="account-entry">{!signedIn ? <button type="button" className="auth-entry" onClick={() => {setAccountPanel("auth");setAuthMode("login");setAccountOpen(true);}}><span className="auth-entry-icon">⇥</span><span>Sign up / Log in</span></button> : <><button type="button" className="account-icon-button" aria-label="User profile" title="Profile" onClick={() => {setAccountPanel("profile");setAccountOpen(true);}}>♙</button><button type="button" className="account-icon-button" aria-label="App settings" title="Settings" onClick={() => {setAccountPanel("settings");setAccountOpen(true);}}>⚙</button><span className="account-name">{profileName || "My Account"}</span></>}</div><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
-          <button className="sidebar-new-chat" type="button" onClick={() => { startNewChat(); setMenuOpen(false); }}>＋ <span>New Chat</span></button>
-          <nav className="sidebar-nav">
-            <Link className={pathname === "/account" ? "active" : ""} href="/account" onClick={() => setMenuOpen(false)}>♙ <span>Sign in / Account</span></Link>
-            <p className="sidebar-section-label">AI ASSISTANT</p>
-            <Link className={pathname === "/" ? "active" : ""} href="/" onClick={() => setMenuOpen(false)}>⌂ <span>Chat Assistant</span></Link>
-            <Link className={pathname === "/features" ? "active" : ""} href="/features" onClick={() => setMenuOpen(false)}>✦ <span>All Features</span></Link>
-            <Link className={pathname === "/research" ? "active" : ""} href="/research" onClick={() => setMenuOpen(false)}>⌕ <span>Deep Research</span></Link>
-            <Link className={pathname === "/api-integrations" ? "active" : ""} href="/api-integrations" onClick={() => setMenuOpen(false)}>⌘ <span>API Integrations</span></Link>
-            <Link className={pathname === "/roadmap" ? "active" : ""} href="/roadmap" onClick={() => setMenuOpen(false)}>▤ <span>Roadmap</span></Link>
-            <p className="sidebar-section-label">PLATFORM</p>
-            <Link className={pathname === "/advertise" ? "active" : ""} href="/advertise" onClick={() => setMenuOpen(false)}>▣ <span>Advertise with us</span></Link>
-            <Link className={pathname === "/pricing" ? "active" : ""} href="/pricing" onClick={() => setMenuOpen(false)}>◈ <span>Plans & Pricing</span></Link>
-            <Link className={pathname === "/about" ? "active" : ""} href="/about" onClick={() => setMenuOpen(false)}>ⓘ <span>About Digital Funter</span></Link>
-            <Link className={pathname === "/help" ? "active" : ""} href="/help" onClick={() => setMenuOpen(false)}>？ <span>Help Center</span></Link>
-            <p className="sidebar-section-label">POLICIES & COMMUNITY</p>
-            <Link href="/open-development" onClick={() => setMenuOpen(false)}>⌘ <span>Open Development</span></Link>
-            <Link href="/privacy" onClick={() => setMenuOpen(false)}>♧ <span>Privacy</span></Link>
-            <Link href="/safety" onClick={() => setMenuOpen(false)}>◇ <span>Safety</span></Link>
-            <Link href="/accessibility" onClick={() => setMenuOpen(false)}>◎ <span>Accessibility</span></Link>
-            <a href="https://github.com/idealstyle/Digital-funter" target="_blank" rel="noreferrer">↗ <span>GitHub Repository</span></a>
+          <div className="sidebar-top"><span className="sidebar-heading">CHATS</span><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
+          <button className="sidebar-new-chat" type="button" onClick={startNewChat}>＋ <span>New Chat</span></button>
+          <button className="upgrade-button" type="button" onClick={() => { window.location.href = "/pricing"; }}>✦ <span>Upgrade</span></button>
+          <nav className="sidebar-nav chat-history-nav" aria-label="Previous chats">
+            <p className="sidebar-section-label">PREVIOUS CHATS</p>
+            {savedChats.length === 0 ? <p className="history-empty">Your previous chats will appear here.</p> : savedChats.map((chat) => <button type="button" className={activeChatId === chat.id ? "history-item active" : "history-item"} key={chat.id} onClick={() => { if (messages.length && activeChatId) setSavedChats((items) => items.map((saved) => saved.id === activeChatId ? { ...saved, messages } : saved)); setMessages(chat.messages); setActiveChatId(chat.id); setMenuOpen(false); }}>{chat.title}</button>)}
           </nav>
-          
         </aside>
       </div>
 
@@ -140,11 +127,11 @@ export default function Home() {
           <textarea id="message" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask anything…" rows={2} maxLength={4000} disabled={loading} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} />
           <button type="submit" disabled={!input.trim() || loading}>{loading ? "Sending…" : "Send"}<span aria-hidden="true">↗</span></button>
         </form>
-        <p className="note">AI-generated responses can be inaccurate. Avoid sharing sensitive personal or confidential information.</p>
+
       </section>
 
       {accountOpen && <div className="account-modal-backdrop" role="presentation" onClick={() => setAccountOpen(false)}><section className="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" onClick={(event) => event.stopPropagation()}><button className="account-modal-close" type="button" aria-label="Close" onClick={() => setAccountOpen(false)}>×</button>{accountPanel === "auth" ? <><div className="account-modal-mark">DF</div><h2 id="account-modal-title">{authMode === "login" ? "Welcome back" : "Create your account"}</h2><p className="account-modal-subtitle">{authMode === "login" ? "Log in to Digital Funter" : "Sign up to personalize your experience"}</p><form className="account-form" onSubmit={(event) => {event.preventDefault();setSignedIn(true);setAccountOpen(false);}}>{authMode === "signup" && <label>Full name<input required autoComplete="name" value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Your name" /></label>}<label>Email address<input required type="email" autoComplete="email" value={profileEmail} onChange={(event) => setProfileEmail(event.target.value)} placeholder="you@example.com" /></label><label>Password<input required type="password" minLength={8} autoComplete={authMode === "login" ? "current-password" : "new-password"} placeholder="At least 8 characters" /></label><button className="account-primary-button" type="submit">{authMode === "login" ? "Log in" : "Create account"}</button></form><p className="account-switch">{authMode === "login" ? "Don't have an account?" : "Already have an account?"} <button type="button" onClick={() => setAuthMode(authMode === "login" ? "signup" : "login")}>{authMode === "login" ? "Sign up" : "Log in"}</button></p><p className="account-terms">By continuing, you agree to our Terms and Privacy Policy.</p></> : accountPanel === "profile" ? <><h2 id="account-modal-title">Your profile</h2><p className="account-modal-subtitle">Manage your personal details</p><form className="account-form" onSubmit={(event) => {event.preventDefault();setAccountOpen(false);}}><label>Full name<input value={profileName} onChange={(event) => setProfileName(event.target.value)} placeholder="Your name" /></label><label>Email address<input type="email" value={profileEmail} onChange={(event) => setProfileEmail(event.target.value)} placeholder="you@example.com" /></label><label>Country / Region<input defaultValue="Pakistan" /></label><label>Preferred language<select defaultValue="English"><option>English</option><option>Urdu</option></select></label><button className="account-primary-button" type="submit">Save profile</button><button className="account-secondary-button" type="button" onClick={() => {setSignedIn(false);setAccountPanel("auth");setAuthMode("login");}}>Log out</button></form></> : <><h2 id="account-modal-title">App settings</h2><p className="account-modal-subtitle">Customize Digital Funter</p><div className="settings-list"><label className="setting-row"><span><strong>Appearance</strong><small>Choose light or dark theme</small></span><select value={theme} onChange={(event) => setTheme(event.target.value as "light" | "dark")}><option value="light">Light</option><option value="dark">Dark</option></select></label><label className="setting-row"><span><strong>Language</strong><small>Interface and preferred response language</small></span><select defaultValue="English"><option>English</option><option>Urdu</option></select></label><label className="setting-row"><span><strong>Personalized responses</strong><small>Allow preferences to tailor answers</small></span><input type="checkbox" defaultChecked /></label><label className="setting-row"><span><strong>Chat history</strong><small>Save conversations to your account</small></span><input type="checkbox" defaultChecked /></label><label className="setting-row"><span><strong>Notifications</strong><small>Product updates and announcements</small></span><input type="checkbox" /></label><label className="setting-row"><span><strong>Privacy</strong><small>Review data and privacy controls</small></span><Link href="/privacy" onClick={() => setAccountOpen(false)}>Review ↗</Link></label><label className="setting-row"><span><strong>Safety</strong><small>Safety standards and controls</small></span><Link href="/safety" onClick={() => setAccountOpen(false)}>Review ↗</Link></label><label className="setting-row"><span><strong>Accessibility</strong><small>Accessibility information</small></span><Link href="/accessibility" onClick={() => setAccountOpen(false)}>Review ↗</Link></label></div><button className="account-primary-button settings-done" type="button" onClick={() => setAccountOpen(false)}>Done</button></>}</section></div>}
-      <footer className="footer"><small>© {new Date().getFullYear()} Digital Funter · Open-source project</small></footer>
+
     </main>
   );
 }
