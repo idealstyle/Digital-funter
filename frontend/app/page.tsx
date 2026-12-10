@@ -77,7 +77,7 @@ export default function Home() {
           <span /><span /><span /><span className="menu-label">Menu</span>
         </button>
         <Link className="brand" href="/" aria-label="Digital Funter home">
-          <Image className="brand-mark" src="/digital-funter-mark.svg" alt="Digital Funter logo" width={40} height={40} priority />
+          <Image className="brand-mark" src="/Firefly.png" alt="Digital Funter logo" width={40} height={40} priority />
           <span className="brand-name"><strong>DIGITAL FUNTER</strong></span>
         </Link>
         <div className="top-actions">
@@ -88,7 +88,7 @@ export default function Home() {
 
       {menuOpen && <div className="sidebar-backdrop" onClick={() => setMenuOpen(false)}>
         <aside className="app-sidebar" aria-label="Digital Funter navigation" onClick={(event) => event.stopPropagation()}>
-          <div className="sidebar-top"><Link href="/" className="sidebar-brand" onClick={() => setMenuOpen(false)}><Image src="/digital-funter-mark.svg" alt="" width={32} height={32}/><strong>Digital Funter</strong></Link><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
+          <div className="sidebar-top"><Link href="/" className="sidebar-brand" onClick={() => setMenuOpen(false)}><Image src="/Firefly.png" alt="" width={32} height={32}/><strong>Digital Funter</strong></Link><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
           <button className="sidebar-new-chat" type="button" onClick={() => { startNewChat(); setMenuOpen(false); }}>＋ <span>New Chat</span></button>
           <nav className="sidebar-nav">
             <Link className={pathname === "/account" ? "active" : ""} href="/account" onClick={() => setMenuOpen(false)}>♙ <span>Sign in / Account</span></Link>
@@ -116,7 +116,7 @@ export default function Home() {
 
       <section className={`chat-card ${isWelcome ? "welcome-state" : "conversation-state"}`} aria-label="Digital Funter AI chat">
         {isWelcome && <div className="welcome-center">
-          <Image className="welcome-logo" src="/digital-funter-mark.svg" alt="" width={92} height={92} priority />
+          <Image className="welcome-logo" src="/Firefly.png" alt="" width={92} height={92} priority />
           <h1>Welcome to Digital Funter</h1>
           <p>What would you like to explore today?</p>
         </div>}
