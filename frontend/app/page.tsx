@@ -97,8 +97,11 @@ export default function Home() {
 
       <div className={`sidebar-backdrop ${menuOpen ? "sidebar-open" : "sidebar-closed"}`} onClick={() => setMenuOpen(false)}>
         <aside className="app-sidebar" aria-label="Digital Funter navigation" onClick={(event) => event.stopPropagation()}>
-          <div className="sidebar-top"><span className="sidebar-heading">CHATS</span><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
+          <div className="sidebar-top"><span className="sidebar-heading">MENU</span><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
+          <button className="auth-entry" type="button" onClick={() => {setAccountPanel(signedIn ? "profile" : "auth");setAuthMode("login");setAccountOpen(true);setMenuOpen(false);}}><span className="auth-entry-icon">♙</span><span>{signedIn ? "User Profile" : "Sign up / Log in"}</span></button>
+          {signedIn && <div className="sidebar-account-tools"><button className="account-icon-button" type="button" title="Profile" aria-label="Profile" onClick={() => {setAccountPanel("profile");setAccountOpen(true);setMenuOpen(false);}}>♙</button><button className="account-icon-button" type="button" title="App Settings" aria-label="App Settings" onClick={() => {setAccountPanel("settings");setAccountOpen(true);setMenuOpen(false);}}>⚙ <span>Settings</span></button></div>}
           <button className="sidebar-new-chat" type="button" onClick={startNewChat}>＋ <span>New Chat</span></button>
+          <button className="upgrade-button" type="button" onClick={() => { window.location.href = "/pricing"; }}>✦ <span>Upgrade</span></button>
           <nav className="sidebar-nav chat-history-nav" aria-label="Previous chats">
             <p className="sidebar-section-label">PREVIOUS CHATS</p>
             {savedChats.length === 0 ? <p className="history-empty">Your previous chats will appear here.</p> : savedChats.map((chat) => <button type="button" className={activeChatId === chat.id ? "history-item active" : "history-item"} key={chat.id} onClick={() => { if (messages.length && activeChatId) setSavedChats((items) => items.map((saved) => saved.id === activeChatId ? { ...saved, messages } : saved)); setMessages(chat.messages); setActiveChatId(chat.id); setMenuOpen(false); }}>{chat.title}</button>)}
