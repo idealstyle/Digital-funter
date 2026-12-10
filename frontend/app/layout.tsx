@@ -15,19 +15,19 @@ export const metadata: Metadata = {
     description: "Explore. Learn. Grow. An open-source multilingual AI assistant.",
     siteName: "Digital Funter",
     type: "website",
-    images: [{ url: "/digital-funter-mark.svg", width: 900, height: 240, alt: "Digital Funter logo" }],
+    images: [{ url: "/Firefly.png", width: 1024, height: 1024, alt: "Digital Funter logo" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Digital Funter — Open-Source AI Assistant",
     description: "Explore. Learn. Grow. An open-source multilingual AI assistant.",
-    images: ["/digital-funter-mark.svg"],
+    images: ["/Firefly.png"],
   },
   appleWebApp: { capable: true, statusBarStyle: "default", title: "Digital Funter" },
   icons: {
-    icon: [{ url: "/digital-funter-mark.svg", type: "image/svg+xml" }],
-    shortcut: "/digital-funter-mark.svg",
-    apple: [{ url: "/digital-funter-mark.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/Firefly.png", type: "image/png" }],
+    shortcut: "/Firefly.png",
+    apple: [{ url: "/Firefly.png", type: "image/svg+xml" }],
   },
 };
 
