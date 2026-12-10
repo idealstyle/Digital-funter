@@ -86,7 +86,7 @@ export default function Home() {
         </div>
       </header>
 
-      {menuOpen && <div className="sidebar-backdrop" onClick={() => setMenuOpen(false)}>
+      <div className={`sidebar-backdrop ${menuOpen ? "sidebar-open" : "sidebar-closed"}`} onClick={() => setMenuOpen(false)}>
         <aside className="app-sidebar" aria-label="Digital Funter navigation" onClick={(event) => event.stopPropagation()}>
           <div className="sidebar-top"><span className="sidebar-heading">WORKSPACE</span><button type="button" className="sidebar-close" aria-label="Close sidebar" onClick={() => setMenuOpen(false)}>×</button></div>
           <button className="sidebar-new-chat" type="button" onClick={() => { startNewChat(); setMenuOpen(false); }}>＋ <span>New Chat</span></button>
@@ -112,7 +112,7 @@ export default function Home() {
           </nav>
           <div className="sidebar-bottom"><span>Pakistan-first AI platform</span><small>© {new Date().getFullYear()} Digital Funter</small></div>
         </aside>
-      </div>}
+      </div>
 
       <section className={`chat-card ${isWelcome ? "welcome-state" : "conversation-state"}`} aria-label="Digital Funter AI chat">
         {isWelcome && <div className="welcome-center">
