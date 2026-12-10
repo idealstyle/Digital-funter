@@ -89,7 +89,7 @@ export default function Home() {
           <Image className="brand-mark" src="/Firefly.png" alt="Digital Funter logo" width={40} height={40} priority />
           <span className="brand-name"><strong>DIGITAL FUNTER</strong></span>
         </Link>
-        <div className="top-actions">
+        <div className="top-actions">\n          <button className="header-account-button" type="button" aria-label={signedIn ? "User profile" : "Sign up or log in"} title={signedIn ? "Profile" : "Sign up / Log in"} onClick={() => {setAccountPanel(signedIn ? "profile" : "auth");setAuthMode("login");setAccountOpen(true);}}>♙</button>\n          <button className="header-settings-button" type="button" aria-label="App settings" title="Settings" onClick={() => {setAccountPanel("settings");setAccountOpen(true);}}>⚙</button>
           <button className="new-chat" type="button" onClick={startNewChat} aria-label="Start a new chat"><span className="new-chat-plus">+</span><span className="new-chat-label">New Chat</span></button>
           <button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>{theme === "light" ? "☾" : "☀"}</button>
         </div>
